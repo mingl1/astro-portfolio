@@ -22,23 +22,82 @@ import { fade } from "astro:transitions";
 
       <section>
         <h2 class="section-title">Background</h2>
-        <div class="content">
+         <div class="content">
           <p>
-            WIP; in the meantime, look at what I am doing <a href="/now"
-              >now!</a>
+            I’m Ming Lin — an undergraduate student at Stony Brook University
+            majoring in <strong>Computer Science</strong> and
+            <strong>Applied Mathematics & Statistics</strong>. I enjoy working
+            where systems engineering, data, and machine learning intersect. My
+            interests include machine learning, distributed systems, computer vision, and
+            large-scale data processing.
+          </p>
+          <p>
+            I’m currently an <strong>undergraduate researcher</strong> working
+            with <strong>Professor Jun Wang</strong> on developing a data
+            analysis GUI to support large-scale microarray processing and
+            biomarker distribution analysis on tissue samples.
+          </p>
+          <ul class="research-list">
+            <li>
+              Optimized image processing pipelines using OpenCV and
+              scikit-learn, reducing processing time from 20+ hours to under
+              1 hour.
+            </li>
+            <li>
+              Enhanced detection accuracy with a novel machine learning–based
+              method, reducing error rates from 5–20% to under 1% across
+              10 datasets.
+            </li>
+          </ul>
+          <p>
+            Outside of research, I’ve contributed to open-source projects like
+            <strong>etcd</strong> (a CNCF project, 50k+⭐) and
+            <strong>pear-desktop</strong> (29k⭐).
+          </p>
+          <p>
+            My personal work spans from full-stack web apps and backend
+            services using <strong>FastAPI</strong>, <strong>Celery</strong>,
+            and <strong>Redis</strong>, to data visualization and AI-based
+            search tools. I enjoy creating applications that solve my own and others' problems.
           </p>
         </div>
       </section>
+
       <section>
         <h2 class="section-title">Education</h2>
         <div class="content">
-          <p>Undergraduate at Stony Brook Univeristy, class of 2026</p>
+          <p>
+            <strong>Stony Brook University</strong><br />
+            B.S. in Computer Science and Applied Mathematics & Statistics
+            <br />
+            <em>Class of 2026 • GPA: 3.85/4.0</em>
+          </p>
         </div>
       </section>
+
       <section>
         <h2 class="section-title">Skills</h2>
         <div class="content">
-          <p>AWS, Celery, FastAPI, NextJS, TypeScript, Python</p>
+          <p>
+            <strong>Languages:</strong> Python, TypeScript, JavaScript, SQL, Rust, Go<br />
+            <strong>Frameworks:</strong> FastAPI, React, Next.js<br />
+            <strong>Tools & Infra:</strong> Kubernetes, Docker, Celery, Redis, Traefik, AWS, Vercel<br />
+            <strong>Other:</strong> Data visualization, NLP, Computer Vision
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">Currently</h2>
+        <div class="content">
+            <p>
+              I’m contributing to <strong>etcd</strong> and exploring the ins and outs
+              of <strong>Cloud Native Computing Foundation (CNCF)</strong> tools to
+              deepen my understanding of distributed systems and reliability
+              engineering. My goal is to build a strong foundation for
+              <strong>Site Reliability Engineering (SRE)</strong> while working toward
+              a long-term path in <strong>AI infrastructure</strong>.
+            </p>
         </div>
       </section>
     </main>
@@ -46,6 +105,16 @@ import { fade } from "astro:transitions";
 </BaseLayout>
 
 <style>
+    .research-list {
+    list-style-type: disc;
+    margin-left: 1.5rem;
+    padding-left: 0.5rem;
+    line-height: 1.6;
+  }
+
+  .research-list li {
+    margin-bottom: 0.5rem;
+  }
   .about {
     display: flex;
     flex-direction: column;
