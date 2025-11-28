@@ -20,14 +20,17 @@ import { fade } from "astro:transitions";
     transition:animate={fade({ duration: "2s" })}
   >
     <div class="container relative z-30 mx-auto px-4 py-16">
-      <header class="mb-16 text-center">
-        <h1>
-          <span
-            class="text-purple-500 [text-shadow:_2px_2px_0_#4C1D95] transform -skew-x-6 inline-block"
-            >Things</span
-          > by Ming
-        </h1>
-        <p>I build things.</p>
+      <header class="mb-16 text-center md:text-left flex flex-col items-center md:flex-row md:justify-center">
+        <div class="md:mr-8">
+            <h1>
+              <span
+                class="text-purple-500 [text-shadow:_2px_2px_0_#4C1D95] transform -skew-x-6 inline-block"
+                >Things</span
+              > by Ming
+            </h1>
+            <!-- <p>99+ repositories.</p> -->
+        </div>
+        <img src="/assets/portrait.jpg" alt="Ming Lin" class="w-32 h-32 rounded-full object-cover border-4 border-gray-700 mt-8 md:mt-0">
       </header>
       <div class="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
         <a
@@ -165,7 +168,7 @@ import { fade } from "astro:transitions";
           </div>
           <div class="schedule-upcoming">
             <div class="time-container is-detailed">
-              <div class="time-explained">Junior, 3.91</div>
+              <div class="time-explained">Junior, 3.85</div>
               <Age client:only="react" />
             </div><div class="schedule-next-title">CSE & AMS @ SBU</div>
           </div>

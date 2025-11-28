@@ -13,9 +13,7 @@ import { fade } from "astro:transitions";
         tagline="Thanks for stopping by. Read below to learn more about myself and my background."
       >
         <img
-          width="1553"
-          height="873"
-          src="/assets/stock-2.jpg"
+          src="/assets/portrait.jpg"
           alt="Ming Lin"
         />
       </Hero>
@@ -24,21 +22,75 @@ import { fade } from "astro:transitions";
         <h2 class="section-title">Background</h2>
         <div class="content">
           <p>
-            WIP; in the meantime, look at what I am doing <a href="/now"
-              >now!</a>
+            I am a software engineer and researcher passionate about building
+            efficient, scalable, and data-driven applications. My experience
+            spans from developing high-throughput data analysis tools in a
+            biotechnology research setting to building full-stack web
+            applications and AI-powered content creation tools.
           </p>
+          <p>
+            I have a strong foundation in Python, TypeScript, and various cloud
+            and DevOps technologies, with a proven ability to optimize complex
+            systems and deliver robust software solutions. I enjoy tackling
+            challenging problems, whether it's reducing a 20-hour data
+            processing pipeline to under an hour or architecting a
+            microservices-based video platform to handle high traffic.
+          </p>
+        </div>
+      </section>
+      <section>
+        <h2 class="section-title">Work Experience</h2>
+        <div class="content">
+          <h3>
+            Software Engineer -- Research @ Multiplex Biotechnology Laboratory
+          </h3>
+          <p class="details">May 2025 -- Present</p>
+          <ul>
+            <li>
+              Developed a Python-based data visualization and analysis tool to
+              support large-scale microarray processing and biomarker
+              distribution analysis on tissue samples.
+            </li>
+            <li>
+              Optimized image processing pipelines using OpenCV and
+              scikit-learn, incorporating data structures like quadtrees to cut
+              processing time from 20+ hours to under 1 hour.
+            </li>
+            <li>
+              Enhanced detection accuracy by identifying 500k additional ROIs,
+              reducing error rates from 5--15% to under 3%.
+            </li>
+          </ul>
         </div>
       </section>
       <section>
         <h2 class="section-title">Education</h2>
         <div class="content">
-          <p>Undergraduate at Stony Brook Univeristy, class of 2026</p>
+          <p>
+            Stony Brook University, Class of 2026<br />
+            B.S. Computer Science & B.S. Applied Mathematics
+          </p>
         </div>
       </section>
       <section>
         <h2 class="section-title">Skills</h2>
         <div class="content">
-          <p>AWS, Celery, FastAPI, NextJS, TypeScript, Python</p>
+          <p>
+            <strong>Languages:</strong> Python, TypeScript, JavaScript, SQL, C,
+            HTML, CSS, YAML, Bash
+          </p>
+          <p>
+            <strong>Frameworks & Libraries:</strong> FastAPI, React.js, Astro,
+            PyQt6, D3.js, Tailwind, NumPy, Pandas, PyTorch
+          </p>
+          <p>
+            <strong>Data & DevOps:</strong> Kubernetes, Docker, Docker Compose,
+            Redis, MongoDB, SQLite, Postgres, Traefik, Celery
+          </p>
+          <p>
+            <strong>Tools & Platforms:</strong> Git, GitHub, Linux, Vercel,
+            PostHog Analytics
+          </p>
         </div>
       </section>
     </main>
@@ -56,6 +108,8 @@ import { fade } from "astro:transitions";
     margin-top: 1.5rem;
     border-radius: 1.5rem;
     box-shadow: var(--shadow-md);
+    width: 100%;
+    height: auto;
   }
 
   section {
@@ -73,6 +127,29 @@ import { fade } from "astro:transitions";
 
   .content {
     grid-column: 2 / 4;
+    width: 100%;
+  }
+
+  .content h3 {
+    font-weight: 600;
+    color: var(--gray-100);
+  }
+
+  .content .details {
+    color: var(--gray-300);
+    font-size: var(--text-sm);
+  }
+
+  .content ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .content p + p {
+    margin-top: 0.5rem;
   }
 
   .content :global(a) {
