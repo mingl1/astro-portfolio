@@ -12,21 +12,49 @@ import { fade } from "astro:transitions";
         title="About"
         tagline="Thanks for stopping by. Read below to learn more about myself and my background."
       >
-        <img
-          src="/assets/portrait.jpg"
-          alt="Ming Lin"
-        />
+        <img src="/assets/portrait.jpg" alt="Ming Lin" />
       </Hero>
 
       <section>
         <h2 class="section-title">Background</h2>
         <div class="content">
           <p>
-            I am a software engineer and researcher passionate about building
-            efficient, scalable, and data-driven applications. My experience
-            spans from developing high-throughput data analysis tools in a
-            biotechnology research setting to building full-stack web
-            applications and AI-powered content creation tools.
+            I’m Ming Lin — an undergraduate student at Stony Brook University
+            majoring in <strong>Computer Science</strong> and
+            <strong>Applied Mathematics & Statistics</strong>. I enjoy working
+            where systems engineering, data, and machine learning intersect. My
+            interests include machine learning, distributed systems, computer
+            vision, and large-scale data processing.
+          </p>
+          <p>
+            I’m currently an <strong>undergraduate researcher</strong> working with
+            <strong>Professor Jun Wang</strong> on developing a data analysis GUI
+            to support large-scale microarray processing and biomarker distribution
+            analysis on tissue samples.
+          </p>
+          <ul class="research-list">
+            <li>
+              Optimized image processing pipelines using OpenCV and
+              scikit-learn, reducing processing time from 20+ hours to under 1
+              hour.
+            </li>
+            <li>
+              Enhanced detection accuracy with a novel machine learning–based
+              method, reducing error rates from 5–20% to under 1% across 10
+              datasets.
+            </li>
+          </ul>
+          <p>
+            Outside of research, I’ve contributed to open-source projects like
+            <strong>etcd</strong> (a CNCF project, 50k+⭐) and
+            <strong>pear-desktop</strong> (29k⭐).
+          </p>
+          <p>
+            My personal work spans from full-stack web apps and backend services
+            using <strong>FastAPI</strong>, <strong>Celery</strong>, and <strong
+              >Redis</strong
+            >, to data visualization and AI-based search tools. I enjoy creating
+            applications that solve my own and others' problems.
           </p>
           <p>
             I have a strong foundation in Python, TypeScript, and various cloud
@@ -63,33 +91,43 @@ import { fade } from "astro:transitions";
           </ul>
         </div>
       </section>
+
       <section>
         <h2 class="section-title">Education</h2>
         <div class="content">
           <p>
-            Stony Brook University, Class of 2026<br />
-            B.S. Computer Science & B.S. Applied Mathematics
+            <strong>Stony Brook University</strong><br />
+            B.S. in Computer Science and Applied Mathematics & Statistics
+            <br />
+            <em>Class of 2026 • GPA: 3.85/4.0</em>
           </p>
         </div>
       </section>
+
       <section>
         <h2 class="section-title">Skills</h2>
         <div class="content">
           <p>
-            <strong>Languages:</strong> Python, TypeScript, JavaScript, SQL, C,
-            HTML, CSS, YAML, Bash
+            <strong>Languages:</strong> Python, TypeScript, JavaScript, SQL, Rust,
+            Go<br />
+            <strong>Frameworks:</strong> FastAPI, React, Next.js<br />
+            <strong>Tools & Infra:</strong> Kubernetes, Docker, Celery, Redis, Traefik,
+            AWS, Vercel<br />
+            <strong>Other:</strong> Data visualization, NLP, Computer Vision
           </p>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">Currently</h2>
+        <div class="content">
           <p>
-            <strong>Frameworks & Libraries:</strong> FastAPI, React.js, Astro,
-            PyQt6, D3.js, Tailwind, NumPy, Pandas, PyTorch
-          </p>
-          <p>
-            <strong>Data & DevOps:</strong> Kubernetes, Docker, Docker Compose,
-            Redis, MongoDB, SQLite, Postgres, Traefik, Celery
-          </p>
-          <p>
-            <strong>Tools & Platforms:</strong> Git, GitHub, Linux, Vercel,
-            PostHog Analytics
+            I’m contributing to <strong>etcd</strong> and exploring the ins and outs
+            of <strong>Cloud Native Computing Foundation (CNCF)</strong> tools to
+            deepen my understanding of distributed systems and reliability engineering.
+            My goal is to build a strong foundation for
+            <strong>Site Reliability Engineering (SRE)</strong> while working toward
+            a long-term path in <strong>AI infrastructure</strong>.
           </p>
         </div>
       </section>
@@ -98,6 +136,16 @@ import { fade } from "astro:transitions";
 </BaseLayout>
 
 <style>
+  .research-list {
+    list-style-type: disc;
+    margin-left: 1.5rem;
+    padding-left: 0.5rem;
+    line-height: 1.6;
+  }
+
+  .research-list li {
+    margin-bottom: 0.5rem;
+  }
   .about {
     display: flex;
     flex-direction: column;

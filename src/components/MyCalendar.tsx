@@ -45,7 +45,6 @@ export default function MyCalender() {
         transformData={(e) => selectLastMonths(e, 12)}
         hideTotalCount
         weekStart={myDay == 6 ? 0 : ((myDay + 1) as Day)}
-
         // theme={{
         //   light: ["hsl(0, 0%, 92%)", "firebrick"],
         //   dark: ["#333", "rgb(214, 16, 174)"],

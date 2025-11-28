@@ -20,17 +20,13 @@ import { fade } from "astro:transitions";
     transition:animate={fade({ duration: "2s" })}
   >
     <div class="container relative z-30 mx-auto px-4 py-16">
-      <header class="mb-16 text-center md:text-left flex flex-col items-center md:flex-row md:justify-center">
-        <div class="md:mr-8">
-            <h1>
-              <span
-                class="text-purple-500 [text-shadow:_2px_2px_0_#4C1D95] transform -skew-x-6 inline-block"
-                >Things</span
-              > by Ming
-            </h1>
-            <!-- <p>99+ repositories.</p> -->
-        </div>
-        <img src="/assets/portrait.jpg" alt="Ming Lin" class="w-32 h-32 rounded-full object-cover border-4 border-gray-700 mt-8 md:mt-0">
+      <header class="mb-16 text-center">
+        <h1>
+          <span
+            class="text-purple-500 [text-shadow:_2px_2px_0_#4C1D95] transform -skew-x-6 inline-block"
+            >Things</span
+          > by Ming
+        </h1>
       </header>
       <div class="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
         <a
@@ -134,7 +130,7 @@ import { fade } from "astro:transitions";
         </a>
       </div>
     </div>
-    <div class="content-group">
+    <div class="content-group px-8">
       <div class="radio-area">
         <!-- <div class="radio-player">
           <svg
@@ -168,13 +164,54 @@ import { fade } from "astro:transitions";
           </div>
           <div class="schedule-upcoming">
             <div class="time-container is-detailed">
-              <div class="time-explained">Junior, 3.85</div>
+              <div class="time-explained">Senior, 3.85</div>
               <Age client:only="react" />
             </div><div class="schedule-next-title">CSE & AMS @ SBU</div>
           </div>
         </div>
       </div>
-      <div class="dots-container">
+      <div class="dots-container flex flex-col">
+        <div class="repo-badges">
+          <a
+            href="https://github.com/etcd-io/etcd/pulls?q=is%3Apr+author%3Amingl1"
+            class="repo-badge"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              src="https://github.com/etcd-io.png"
+              alt="etcd-io"
+              class="repo-avatar"
+            />
+            <span>@etcd-io (K8S)</span>
+          </a>
+          <a
+            href="https://github.com/pear-devs/pear-desktop/pulls?q=is%3Apr+author%3Amingl1"
+            class="repo-badge"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              src="https://github.com/pear-devs.png"
+              alt="pear-devs"
+              class="repo-avatar"
+            />
+            <span>@pear-devs (29k+⭐)</span>
+          </a>
+          <a
+            href="https://github.com/chiral-network/chiral-network/pulls?q=is%3Apr+author%3Atotoro-ming-lin"
+            class="repo-badge"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              src="https://github.com/chiral-network.png"
+              alt="chiral-network"
+              class="repo-avatar"
+            />
+            <span>@chiral-network (70+ student capstone project)</span>
+          </a>
+        </div>
         <MyCalendar client:only="react" />
       </div>
     </div>
@@ -194,6 +231,45 @@ import { fade } from "astro:transitions";
 </script> -->
 
 <style>
+  .repo-badges {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .repo-badge span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .repo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background-color: #1f2937;
+    border: 1px solid #374151;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #e5e7eb;
+    font-size: 14px;
+    transition:
+      background-color 0.2s,
+      border-color 0.2s;
+  }
+
+  .repo-badge:hover {
+    background-color: #374151;
+    border-color: #4b5563;
+  }
+
+  .repo-avatar {
+    width: 20px;
+    height: 20px;
+    border-radius: 3px;
+  }
   a {
     color: inherit;
     text-decoration: none;
