@@ -1,0 +1,46 @@
+<div
+  style="display: flex; flex-direction: column; align-items: center; margin: 2rem 0;"
+>
+  <div style="display: flex; gap: 15px; justify-content: center; width: 100%;">
+    <div style="flex: 1; text-align: center;">
+      <video id="vid-input" controls style="width: 100%; max-width: 300px;">
+        <source src="/assets/bad.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+      <p><em>Default Center Crop</em></p>
+    </div>
+
+    <div style="flex: 1; text-align: center;">
+      <video id="vid-output" controls style="width: 100%; max-width: 300px;">
+        <source src="/assets/good.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+      <p><em>League of Lenses Output</em></p>
+    </div>
+  </div>
+
+  <button
+    id="play-both-btn"
+    style="margin-top: 10px; padding: 10px 20px; font-size: 16px; cursor: pointer;"
+  >
+    ▶ Play Both (Muted)
+  </button>
+</div>
+
+<script>
+  // In Astro components, this script runs on the client browser automatically
+  const btn = document.getElementById("play-both-btn");
+  const v1 = document.getElementById("vid-input") as HTMLVideoElement;
+  const v2 = document.getElementById("vid-output") as HTMLVideoElement;
+
+  btn?.addEventListener("click", () => {
+    if (v1 && v2) {
+      v1.muted = true;
+      v2.muted = true;
+      v1.currentTime = 0;
+      v2.currentTime = 0;
+      v1.play();
+      v2.play();
+    }
+  });
+</script>

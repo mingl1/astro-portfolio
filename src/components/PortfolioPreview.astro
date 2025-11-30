@@ -6,10 +6,11 @@ interface Props {
 }
 
 const { data } = Astro.props.project;
+const slug = Astro.props.project.id.split(".")[0];
 ---
 
 <!-- href={`/work/${slug}`} -->
-<a class="card" href={data.url} target="_blank">
+<a class="card" href={`/work/${slug}`} target="_blank">
   <img
     src={data.img}
     alt={data.img_alt || ""}
