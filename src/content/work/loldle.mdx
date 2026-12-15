@@ -1,0 +1,31 @@
+---
+title: Loldle
+publishDate: 2026-10-01 00:00:00
+img: /assets/loldle.png
+url: https://discord.com/oauth2/authorize?client_id=946477339947204618&scope=bot&permissions=3072&integration_type=0
+img_alt: Loldle Classic champion search in the Discord Activity
+description: |
+  Daily League of Legends champion guessing in Discord — live on 80+ servers with 1.6k+ players.
+tags:
+  - Discord Activity
+  - Convex
+  - Cloudflare Workers
+---
+
+### Introduction
+
+Loldle is a Wordle-style daily champion game that runs as a Discord Activity, with a sticky channel board kept in sync by a companion bot. Players guess attributes (lane, region, release year, and more) until they find the champion of the day, then share results and channel streaks with their server.
+
+It’s live on **80+ servers** with **1.6k+ players**.
+
+<div style="display: flex; justify-content: center; margin: 30px 0;">
+  <a href="https://discord.com/oauth2/authorize?client_id=946477339947204618&scope=bot&permissions=3072&integration_type=0" target="_blank" style="background-color: #0f172a; color: white; padding: 12px 24px; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 1.1rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); transition: transform 0.2s;">
+    Add to Discord↗
+  </a>
+</div>
+
+### Stack
+
+- **Discord Activity** (Robo.js + Vite + React) for the in-client game UI
+- **Convex** for daily targets, guesses, and channel progress
+- **Cloudflare Worker** bot for `/loldle`, Play launches, and podium board upserts
