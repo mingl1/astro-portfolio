@@ -1,206 +1,104 @@
 ---
-// Layout import — provides basic page elements: <head>, <nav>, <footer> etc.
 import BaseLayout from "../layouts/BaseLayout.astro";
 import MyCalendar from "../components/MyCalendar";
 import Age from "../components/Age";
 import { fade } from "astro:transitions";
-// Component Imports
-// Content Fetching: List four most recent work projects
-// const projects = (await getCollection("work"))
-//   .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
-//   .slice(0, 4);
 
-// Full Astro Component Syntax:
-// https://docs.astro.build/basics/astro-components/
+const tools = [
+  {
+    href: "/work/nested/find-mytt",
+    title: "FindMytt",
+    blurb: "Search the TikToks you saved and forgot.",
+  },
+  {
+    href: "/work/syt",
+    title: "YouTube Mix Converter",
+    blurb: "Turn mixes into shareable playlists — 1,000+ users.",
+  },
+  {
+    href: "/work/lol",
+    title: "League of Lenses",
+    blurb: "Landscape LoL clips → vertical shorts that keep the action.",
+  },
+];
+
+const fun = [
+  {
+    href: "/work/loldle",
+    title: "Loldle",
+    blurb: "Daily League champion guessing in Discord.",
+    stat: "80+ servers · 1.6k+ players",
+  },
+];
 ---
 
-<BaseLayout>
-  <section
-    class="top-area narrow-width flex flex-col items-center justify-center"
-    transition:animate={fade({ duration: "2s" })}
-  >
-    <div class="container relative z-30 mx-auto px-4 py-16">
-      <header class="mb-16 text-center">
-        <h1>
-          <span
-            class="text-purple-500 [text-shadow:_2px_2px_0_#4C1D95] transform -skew-x-6 inline-block"
-            >Things</span
-          > by Ming
-        </h1>
-      </header>
-      <div class="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
-        <a
-          href="https://www.findmytt.com"
-          referrerpolicy="no-referrer"
-          target="_blank"
-        >
-          <div
-            class="bg-gradient-to-br from-gray-800 via-gray-900 to-gray-800 border border-gray-700 shadow-lg h-full rounded-md border-sh-border hover:shadow-xl transition-all duration-300 hover:scale-[1.02] hover:border-[#2af0ea] group"
-          >
-            <div class="flex flex-col space-y-1.5 p-6">
-              <h1>
-                FindMy<span
-                  class="text-[#fe2858] [text-shadow:_2px_2px_0_#2af0ea] transform -skew-x-12 inline-block group-hover:scale-110 transition-transform duration-300"
-                  >tt</span
-                >
-              </h1>
-              <p
-                class="group-hover:text-gray-300 transition-colors duration-300"
-              >
-                Never lose a TikTok again
-              </p>
-            </div>
-          </div>
-        </a>
-        <a
-          href="https://chromewebstore.google.com/detail/youtube-mix-to-shareable/obkpamjhiffmpgafaioanapphpllppmo?authuser=1&hl=en"
-          referrerpolicy="no-referrer"
-          target="_blank"
-          class="relative"
-        >
-          <div
-            class="relative bg-gradient-to-br from-gray-800 via-gray-900 to-gray-800 border border-gray-700 shadow-lg h-full rounded-md border-sh-border hover:shadow-xl transition-all duration-300 hover:scale-[1.02] hover:border-red-600 group"
-          >
-            <div class="flex flex-col space-y-1.5 p-6">
-              <h1>
-                <span
-                  class="text-red-600 [text-shadow:_2px_2px_0_#8B0000] transform -skew-x-6 inline-block group-hover:scale-110 transition-transform duration-300"
-                  >YouTube</span
-                > Mix Converter
-              </h1>
-              <p
-                class="group-hover:text-gray-300 transition-colors duration-300"
-              >
-                Share YT Mixes with friends, bots and yt-dlp
-              </p>
-            </div>
-            <div
-              class="-top-8 -right-14 rotate-45 hidden absolute group-hover:block"
-            >
-              <p>1,000+ Users</p>
-            </div>
-          </div>
-        </a>
-        <a
-          href="https://league-of-lenses.vercel.app/"
-          referrerpolicy="no-referrer"
-          target="_blank"
-        >
-          <div
-            class="bg-gradient-to-br from-gray-800 via-gray-900 to-gray-800 border border-gray-700 shadow-lg h-full rounded-md border-sh-border hover:shadow-xl transition-all duration-300 hover:scale-[1.02] hover:border-amber-700 group"
-          >
-            <div class="flex flex-col space-y-1.5 p-6">
-              <h1>
-                <span
-                  class="text-amber-700 [text-shadow:_2px_2px_0_#8B4513] transform -skew-x-6 inline-block group-hover:scale-110 transition-transform duration-300"
-                  >League</span
-                > of Lenses
-              </h1>
-              <p
-                class="group-hover:text-gray-300 transition-colors duration-300"
-              >
-                Helped me drive 100k views on my Youtube channel
-              </p>
-            </div>
-          </div>
-        </a>
+<BaseLayout calm>
+  <section class="home" transition:animate={fade({ duration: "0.8s" })}>
+    <header class="hero">
+      <p class="eyebrow">CSE & AMS · SBU</p>
+      <h1 class="brand">Ming</h1>
+      <p class="lede">
+        I build <em>tools</em> people actually use — and a bit of
+        <em>fun</em> on the side.
+      </p>
+    </header>
 
-        <a
-          href="https://discord.com/oauth2/authorize?client_id=946477339947204618&scope=bot&permissions=3072&integration_type=0"
-          referrerpolicy="no-referrer"
-          target="_blank"
-          class="relative"
-        >
-          <div
-            class="relative bg-gradient-to-br from-gray-800 via-gray-900 to-gray-800 border border-gray-700 shadow-lg h-full rounded-md border-sh-border hover:shadow-xl transition-all duration-300 hover:scale-[1.02] hover:border-yellow-500 group"
-          >
-            <div class="flex flex-col space-y-1.5 p-6">
-              <h1>
-                <span
-                  class="text-yellow-500 [text-shadow:_2px_2px_0_#854D0E] transform -skew-x-6 inline-block group-hover:scale-110 transition-transform duration-300"
-                  >Lol</span
-                >dle
-              </h1>
-              <p
-                class="group-hover:text-gray-300 transition-colors duration-300"
-              >
-                Daily League champion guessing as a Discord Activity
-              </p>
-            </div>
-            <div
-              class="-top-8 -right-14 rotate-45 hidden absolute group-hover:block"
-            >
-              <p>80+ servers · 1.6k+ players</p>
-            </div>
-          </div>
-        </a>
+    <div class="projects">
+      <section class="group" aria-labelledby="tools-heading">
+        <h2 id="tools-heading" class="group-label">Tools</h2>
+        <ul class="project-list">
+          {
+            tools.map((project, i) => (
+              <li style={`--i: ${i}`}>
+                <a class="project" href={project.href}>
+                  <span class="index">{String(i + 1).padStart(2, "0")}</span>
+                  <span class="copy">
+                    <span class="title">{project.title}</span>
+                    <span class="blurb">{project.blurb}</span>
+                  </span>
+                  <span class="go" aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
 
-        <a
-          href="https://pagemark.vercel.app/"
-          referrerpolicy="no-referrer"
-          target="_blank"
-        >
-          <div
-            class="bg-gradient-to-br from-gray-800 via-gray-900 to-gray-800 border border-gray-700 shadow-lg h-full rounded-md border-sh-border hover:shadow-xl transition-all duration-300 hover:scale-[1.02] hover:border-blue-500 group"
-          >
-            <div class="flex flex-col space-y-1.5 p-6">
-              <h1>
-                Page<span
-                  class="text-blue-500 [text-shadow:_2px_2px_0_#1E3A8A] transform -skew-x-6 inline-block group-hover:scale-110 transition-transform duration-300"
-                  >Mark</span
-                >
-              </h1>
-              <p
-                class="group-hover:text-gray-300 transition-colors duration-300"
-              >
-                Organize your bookmarks
-              </p>
-            </div>
-          </div>
-        </a>
-      </div>
+      <section class="group fun" aria-labelledby="fun-heading">
+        <h2 id="fun-heading" class="group-label">Fun</h2>
+        <ul class="project-list">
+          {
+            fun.map((project, i) => (
+              <li style={`--i: ${tools.length + i}`}>
+                <a class="project featured" href={project.href}>
+                  <span class="index">{String(tools.length + i + 1).padStart(2, "0")}</span>
+                  <span class="copy">
+                    <span class="title">{project.title}</span>
+                    <span class="blurb">{project.blurb}</span>
+                    {project.stat && <span class="stat">{project.stat}</span>}
+                  </span>
+                  <span class="go" aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
     </div>
-    <div class="content-group px-8">
-      <div class="radio-area">
-        <!-- <div class="radio-player">
-          <svg
-            class="circle"
-            viewBox="0 0 100 100"
-            xmlns="http://www.w3.org/2000/svg"
-            style="stroke-dashoffset: 824.879;"
-            ><circle cx="50" cy="50" r="45"></circle></svg
-          ><button
-            aria-label="Play or pause radio player"
-            type="button"
-            title="Play (started in 4 hours)"
-            ><svg
-              viewBox="0 0 34 42"
-              xmlns="http://www.w3.org/2000/svg"
-              class="play-icon"
-              ><path d="m0 0v42l34-21z" fill-rule="evenodd"></path></svg
-            ></button
-          ><audio src="https://netilradio.out.airtime.pro/netilradio_a"></audio>
-        </div> -->
 
-        <div class="schedule-container">
-          <div class="schedule-current">
-            <div
-              aria-live="polite"
-              class="schedule-title alpha is-live"
-              role="status"
-            >
-              <a target="_blank" href="https://github.com/mingl1">mingl1</a>
-            </div>
-          </div>
-          <div class="schedule-upcoming">
-            <div class="time-container is-detailed">
-              <div class="time-explained">Senior, 3.85</div>
-              <Age client:only="react" />
-            </div><div class="schedule-next-title">CSE & AMS @ SBU</div>
-          </div>
+    <div class="about-strip">
+      <div class="who">
+        <a class="handle" href="https://github.com/mingl1" target="_blank" rel="noopener noreferrer"
+          >mingl1</a
+        >
+        <div class="meta">
+          <span>Senior · 3.85</span>
+          <Age client:only="react" />
+          <span>CSE & AMS @ SBU</span>
         </div>
       </div>
-      <div class="dots-container flex flex-col">
+
+      <div class="contrib">
         <div class="repo-badges">
           <a
             href="https://github.com/etcd-io/etcd/pulls?q=is%3Apr+author%3Amingl1"
@@ -210,10 +108,10 @@ import { fade } from "astro:transitions";
           >
             <img
               src="https://github.com/etcd-io.png"
-              alt="etcd-io"
+              alt=""
               class="repo-avatar"
             />
-            <span>@etcd-io (K8S)</span>
+            <span>@etcd-io</span>
           </a>
           <a
             href="https://github.com/pear-devs/pear-desktop/pulls?q=is%3Apr+author%3Amingl1"
@@ -223,10 +121,10 @@ import { fade } from "astro:transitions";
           >
             <img
               src="https://github.com/pear-devs.png"
-              alt="pear-devs"
+              alt=""
               class="repo-avatar"
             />
-            <span>@pear-devs (29k+⭐)</span>
+            <span>@pear-devs</span>
           </a>
           <a
             href="https://github.com/chiral-network/chiral-network/pulls?q=is%3Apr+author%3Atotoro-ming-lin"
@@ -236,10 +134,10 @@ import { fade } from "astro:transitions";
           >
             <img
               src="https://github.com/chiral-network.png"
-              alt="chiral-network"
+              alt=""
               class="repo-avatar"
             />
-            <span>@chiral-network (70+ student capstone project)</span>
+            <span>@chiral-network</span>
           </a>
         </div>
         <MyCalendar client:only="react" />
@@ -248,260 +146,308 @@ import { fade } from "astro:transitions";
   </section>
 </BaseLayout>
 
-<!-- <script is:inline>
-  document.addEventListener('astro:before-preparation', ev => {
-    const originalLoader = ev.loader;
-    ev.loader = async function() {
-      const { startSpinner } = await import('./spinner.js');
-      const stop = startSpinner();
-      await originalLoader();
-      stop();
-    };
-  });
-</script> -->
-
 <style>
+  .home {
+    --mark: #0f8f6c;
+    --mark-soft: color-mix(in srgb, var(--mark) 18%, transparent);
+    --row: color-mix(in srgb, var(--gray-200) 18%, transparent);
+    width: min(1080px, calc(100% - 2.5rem));
+    margin: 0 auto;
+    padding: 2rem 0 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+  }
+
+  :global(.theme-dark) .home {
+    --mark: #3dcb9a;
+  }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 34rem;
+    animation: rise 0.7s ease both;
+  }
+
+  .eyebrow {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+  }
+
+  .brand {
+    margin: 0;
+    font-family: "Syne", var(--font-brand);
+    font-size: clamp(3.1rem, 9vw, 4.75rem);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    color: var(--gray-0);
+  }
+
+  .lede {
+    margin: 0;
+    font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+    line-height: 1.45;
+    color: var(--gray-300);
+    max-width: 22ch;
+  }
+
+  .lede em {
+    font-style: normal;
+    color: var(--mark);
+    font-weight: 600;
+  }
+
+  .projects {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .group-label {
+    margin: 0 0 0.85rem;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+  }
+
+  .project-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--row);
+  }
+
+  .project-list li {
+    animation: rise 0.65s ease both;
+    animation-delay: calc(0.08s * var(--i) + 0.15s);
+  }
+
+  .project {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0.75rem 1.1rem;
+    align-items: baseline;
+    padding: 0.9rem 0.15rem 0.9rem 0;
+    border-bottom: 1px solid var(--row);
+    text-decoration: none;
+    color: inherit;
+    transition:
+      padding-left 220ms ease,
+      background-color 220ms ease;
+  }
+
+  .project:hover,
+  .project:focus-visible {
+    padding-left: 0.65rem;
+    background: linear-gradient(
+      90deg,
+      var(--mark-soft),
+      transparent 55%
+    );
+    outline: none;
+  }
+
+  .index {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 0.8rem;
+    color: var(--gray-400);
+    min-width: 1.6rem;
+  }
+
+  .copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+
+  .title {
+    font-family: "Syne", var(--font-brand);
+    font-size: clamp(1.25rem, 3vw, 1.7rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--gray-0);
+    transition: color 180ms ease;
+  }
+
+  .project:hover .title,
+  .project:focus-visible .title {
+    color: var(--mark);
+  }
+
+  .blurb {
+    font-size: 0.98rem;
+    line-height: 1.4;
+    color: var(--gray-300);
+  }
+
+  .stat {
+    margin-top: 0.2rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--mark);
+  }
+
+  .go {
+    font-size: 1.25rem;
+    color: var(--gray-400);
+    transform: translateX(0);
+    transition:
+      transform 220ms ease,
+      color 180ms ease;
+  }
+
+  .project:hover .go,
+  .project:focus-visible .go {
+    color: var(--mark);
+    transform: translateX(4px);
+  }
+
+  .featured .title {
+    font-size: clamp(1.4rem, 3.5vw, 2rem);
+  }
+
+  .about-strip {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--row);
+    animation: rise 0.7s ease both;
+    animation-delay: 0.45s;
+  }
+
+  .who {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    align-items: baseline;
+  }
+
+  .handle {
+    font-family: "Syne", var(--font-brand);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--gray-0);
+    text-decoration: none;
+  }
+
+  .handle:hover,
+  .handle:focus-visible {
+    color: var(--mark);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    color: var(--gray-400);
+    font-size: 0.95rem;
+  }
+
+  .contrib {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
   .repo-badges {
     display: flex;
-    gap: 8px;
-    margin-bottom: 16px;
-    align-items: center;
+    gap: 0.5rem;
     flex-wrap: wrap;
-  }
-  .repo-badge span {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   .repo-badge {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 6px 12px;
-    background-color: #1f2937;
-    border: 1px solid #374151;
-    border-radius: 6px;
+    gap: 0.4rem;
+    padding: 0.35rem 0.7rem;
+    border: 1px solid var(--row);
+    border-radius: 0.4rem;
     text-decoration: none;
-    color: #e5e7eb;
-    font-size: 14px;
+    color: var(--gray-200);
+    font-size: 0.85rem;
+    background: color-mix(in srgb, var(--gray-900) 55%, transparent);
     transition:
-      background-color 0.2s,
-      border-color 0.2s;
+      border-color 180ms ease,
+      color 180ms ease;
   }
 
-  .repo-badge:hover {
-    background-color: #374151;
-    border-color: #4b5563;
+  .repo-badge:hover,
+  .repo-badge:focus-visible {
+    border-color: var(--mark);
+    color: var(--gray-0);
   }
 
   .repo-avatar {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
     border-radius: 3px;
   }
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
 
-  .narrow-width {
-    margin: 0 auto;
-    max-width: 540px;
-    padding: 0 25px;
-  }
-
-  @media (min-width: 992px) {
-    .narrow-width {
-      max-width: 1050px;
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
     }
   }
 
-  @media (min-width: 1050px) {
-    .narrow-width {
-      max-width: 1462px;
+  @media (min-width: 900px) {
+    /* Brand left, project index right — keeps Tools + Fun above the fold */
+    .home {
+      display: grid;
+      grid-template-columns: minmax(240px, 0.9fr) minmax(0, 1.25fr);
+      grid-template-areas:
+        "hero projects"
+        "about about";
+      column-gap: 3.5rem;
+      row-gap: 3rem;
+      align-items: start;
+      padding-top: 3.25rem;
     }
-  }
 
-  .alpha,
-  h1,
-  h2 {
-    font-size: 1.25rem;
-    font-weight: 700;
-    line-height: 1.4;
-  }
-
-  @media (min-width: 992px) {
-    .alpha,
-    h1,
-    h2 {
-      font-size: 2rem;
+    .hero {
+      grid-area: hero;
+      max-width: none;
+      position: sticky;
+      top: 6rem;
+      padding-top: 0.35rem;
     }
-  }
 
-  .beta,
-  h3,
-  h4 {
-    font-size: 1.2rem;
-  }
+    .projects {
+      grid-area: projects;
+      gap: 1.5rem;
+    }
 
-  .radio-area,
-  header {
-    position: relative;
-  }
+    .project {
+      grid-template-columns: 2.5rem 1fr auto;
+      padding-block: 0.95rem;
+    }
 
-  .radio-area {
-    align-items: flex-start;
-    display: flex;
-  }
-
-  .dots-container {
-    display: flex;
-    justify-content: center;
-  }
-
-  @media (min-width: 580px) {
-    .dots-container {
+    .about-strip {
+      grid-area: about;
+      flex-direction: row;
       justify-content: space-between;
-    }
-  }
-
-  .dots {
-    background-image: radial-gradient(
-      transparent 30%,
-      #fff calc(30% + 0.5px),
-      #fff calc(30% + 1px),
-      transparent calc(30% + 2px)
-    );
-    background-position: -5px -5px;
-    background-size: 22px 22px;
-    content: "";
-    display: none;
-    height: 232px;
-    margin-top: 100px;
-    width: 298px;
-  }
-
-  @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
-    .dots {
-      background-image: radial-gradient(
-        transparent 30%,
-        #fff calc(30% + 0.5px),
-        #fff calc(30% + 1px),
-        transparent calc(30% + 1.5px)
-      );
-    }
-  }
-
-  .dots:first-child {
-    display: block;
-  }
-
-  @media (min-width: 580px) {
-    .dots {
-      width: 232px;
+      align-items: flex-start;
+      gap: 2rem;
     }
 
-    .dots:nth-child(2) {
-      display: block;
+    .contrib {
+      align-items: flex-end;
     }
-  }
-
-  @media (min-width: 992px) {
-    .dots {
-      display: block;
-      margin-top: 55px;
-    }
-  }
-
-  body.is-playing-radio .dots {
-    background-image: radial-gradient(
-      #fff calc(30% + 1px),
-      transparent calc(30% + 2px)
-    );
-  }
-
-  @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
-    body.is-playing-radio .dots {
-      background-image: radial-gradient(
-        #fff calc(30% + 1px),
-        transparent calc(30% + 1.5px)
-      );
-    }
-  }
-
-  .top-area {
-    align-items: center;
-    display: flex;
-    margin-top: 50px;
-    min-height: 500px;
-  }
-
-  @media (min-width: 992px) {
-    .top-area {
-      height: calc(100vh - 178px);
-      margin-top: 0;
-    }
-  }
-
-  .content-group {
-    padding-bottom: 4em;
-    width: 100%;
-  }
-
-  .residents-section {
-    border-top: 1px solid #fff;
-  }
-
-  .residents-section-inner {
-    padding-bottom: 4em;
-    padding-top: 4em;
-  }
-
-  @media (min-width: 992px) {
-    .residents-section-inner {
-      display: flex;
-    }
-  }
-
-  .residents-section-inner h3 {
-    margin: 0 0 2em;
-    width: 232px;
-  }
-
-  @media (min-width: 992px) {
-    .residents-section-inner h3 {
-      margin: 0;
-    }
-  }
-
-  .residents-list {
-    -webkit-font-smoothing: antialiased;
-    font-size: 0.8em;
-    line-height: 1.4;
-    list-style-type: none;
-    padding: 0;
-  }
-
-  @media (min-width: 580px) {
-    .residents-list {
-      -webkit-column-count: 2;
-      column-count: 2;
-      -webkit-column-gap: 25px;
-      column-gap: 25px;
-    }
-  }
-
-  @media (min-width: 992px) {
-    .residents-list {
-      -webkit-column-count: 3;
-      column-count: 3;
-      margin: 0 0 0 25px;
-      width: calc(100% - 237px);
-    }
-  }
-
-  .residents-list a:hover {
-    text-decoration: underline;
   }
 </style>
