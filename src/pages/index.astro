@@ -164,35 +164,36 @@ const name = "Ming Lin";
 
 <style>
   .home {
-    --mx: 50%;
-    --my: 20%;
-    --ink-pad: 8rem;
     position: relative;
+    z-index: 1;
     width: min(40rem, calc(100% - 2.5rem));
     margin: 0 auto;
     padding: 3.5rem 0 5.5rem;
     color: var(--gray-200);
-    isolation: isolate;
-    overflow: visible;
   }
 
-  .home::before {
-    content: "";
+  /* Full-viewport ink — sits in .backgrounds under content, no column clip */
+  :global(.home-ink) {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
     pointer-events: none;
-    position: absolute;
-    inset: calc(-1 * var(--ink-pad));
-    z-index: -1;
     opacity: 0;
     background: radial-gradient(
-      420px 300px at var(--mx) var(--my),
+      420px 300px at var(--ink-x, 50%) var(--ink-y, 20%),
       color-mix(in srgb, var(--gray-0) 9%, transparent),
       transparent 70%
     );
     transition: opacity 280ms ease;
   }
 
-  .home[data-alive="1"]::before {
+  :global(.home-ink[data-on="1"]) {
     opacity: 1;
+  }
+
+  :global(.backgrounds > :not(.home-ink)) {
+    position: relative;
+    z-index: 1;
   }
 
   .intro {
@@ -448,11 +449,14 @@ const name = "Ming Lin";
     .block li,
     .name-letters .ch,
     .row,
-    .tick,
-    .home::before {
+    .tick {
       transition: none !important;
       transform: none !important;
       opacity: 1 !important;
+    }
+
+    :global(.home-ink) {
+      display: none !important;
     }
   }
 

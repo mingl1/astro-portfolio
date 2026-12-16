@@ -16,29 +16,27 @@ export default function HomeAlive() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const fine = window.matchMedia("(pointer: fine)").matches;
 
-    // Pointer spotlight — ink pad extends past the column so the wash doesn't clip
-    const inkPad = () => {
-      const raw = getComputedStyle(root).getPropertyValue("--ink-pad").trim();
-      const n = Number.parseFloat(raw);
-      if (!Number.isFinite(n)) return 128;
-      return raw.endsWith("rem") ? n * 16 : n;
-    };
+    // Full-viewport pointer ink (no column-edge clip)
+    let ink: HTMLDivElement | null = null;
     const onMove = (event: PointerEvent) => {
-      if (!fine || reduce) return;
-      const rect = root.getBoundingClientRect();
-      const pad = inkPad();
-      if (
-        event.clientX < rect.left - pad ||
-        event.clientX > rect.right + pad ||
-        event.clientY < rect.top - pad ||
-        event.clientY > rect.bottom + pad
-      ) {
-        return;
-      }
-      root.style.setProperty("--mx", `${event.clientX - rect.left + pad}px`);
-      root.style.setProperty("--my", `${event.clientY - rect.top + pad}px`);
+      if (!fine || reduce || !ink) return;
+      ink.style.setProperty("--ink-x", `${event.clientX}px`);
+      ink.style.setProperty("--ink-y", `${event.clientY}px`);
     };
-    document.addEventListener("pointermove", onMove, { passive: true });
+
+    if (fine && !reduce) {
+      ink = document.createElement("div");
+      ink.className = "home-ink";
+      ink.setAttribute("aria-hidden", "true");
+      // Sit inside .backgrounds so the wash paints above the grain, under content
+      const host =
+        document.querySelector<HTMLElement>(".backgrounds") || document.body;
+      host.prepend(ink);
+      requestAnimationFrame(() => {
+        if (ink) ink.dataset.on = "1";
+      });
+      document.addEventListener("pointermove", onMove, { passive: true });
+    }
 
     // Title scramble when the whole row is hovered / focused
     const cleanups: Array<() => void> = [];
@@ -167,6 +165,7 @@ export default function HomeAlive() {
     return () => {
       document.removeEventListener("pointermove", onMove);
       cleanups.forEach((fn) => fn());
+      ink?.remove();
       delete root.dataset.alive;
       delete root.dataset.ready;
       delete root.dataset.probe;
