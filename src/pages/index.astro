@@ -1,25 +1,24 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Age from "../components/Age";
+import HomeAlive from "../components/HomeAlive";
 import { fade } from "astro:transitions";
 
-/**
- * Layout / type cues from maker portfolios like Emil Kowalski, Paco Coursey,
- * and Rauno Freiberg: narrow measure, one type family, plain prose, project
- * rows as text — not numbered cards, arrows, or accent washes.
- */
 const tools = [
   {
+    id: "findmytt",
     href: "/work/nested/find-mytt",
     title: "FindMytt",
     blurb: "Search the TikToks you saved and forgot",
   },
   {
+    id: "mix",
     href: "/work/syt",
     title: "YouTube Mix Converter",
     blurb: "Shareable playlists · 1,000+ users",
   },
   {
+    id: "lenses",
     href: "/work/lol",
     title: "League of Lenses",
     blurb: "Landscape LoL clips into vertical shorts",
@@ -28,21 +27,42 @@ const tools = [
 
 const play = [
   {
+    id: "loldle",
     href: "/work/loldle",
     title: "Loldle",
     blurb: "Discord Activity · 80+ servers, 1.6k+ players",
   },
 ];
+
+const name = "Ming Lin";
 ---
 
 <BaseLayout calm>
-  <main class="home" transition:animate={fade({ duration: "0.55s" })}>
+  <main class="home" transition:animate={fade({ duration: "0.45s" })}>
+    <HomeAlive client:load />
+
     <header class="intro">
-      <h1 class="name">Ming Lin</h1>
+      <h1 class="name" aria-label={name}>
+        <span class="name-letters" aria-hidden="true">
+          {
+            name.split("").map((ch) =>
+              ch === " " ? (
+                <span class="sp"> </span>
+              ) : (
+                <span class="ch">{ch}</span>
+              ),
+            )
+          }
+        </span>
+      </h1>
       <p class="bio">
         Student in CSE &amp; AMS at Stony Brook. I make tools for myself and
-        friends — bookmark search, clip editing, shareable playlists — and
-        sometimes games like Loldle.
+        friends —
+        <button type="button" class="probe" data-probe="findmytt">bookmark search</button>,
+        <button type="button" class="probe" data-probe="lenses">clip editing</button>,
+        <button type="button" class="probe" data-probe="mix">shareable playlists</button>
+        — and sometimes games like
+        <button type="button" class="probe" data-probe="loldle">Loldle</button>.
       </p>
       <p class="meta">
         <span>Senior · 3.85</span>
@@ -57,11 +77,14 @@ const play = [
       <h2 id="tools-h">Tools</h2>
       <ul>
         {
-          tools.map((item) => (
-            <li>
-              <a href={item.href}>
-                <span class="title">{item.title}</span>
+          tools.map((item, i) => (
+            <li style={`--i:${i}`} data-row={item.id}>
+              <a href={item.href} class="row">
+                <span class="title" data-scramble={item.title}>
+                  {item.title}
+                </span>
                 <span class="blurb">{item.blurb}</span>
+                <span class="tick" aria-hidden="true" />
               </a>
             </li>
           ))
@@ -73,11 +96,14 @@ const play = [
       <h2 id="play-h">Play</h2>
       <ul>
         {
-          play.map((item) => (
-            <li>
-              <a href={item.href}>
-                <span class="title">{item.title}</span>
+          play.map((item, i) => (
+            <li style={`--i:${tools.length + i}`} data-row={item.id}>
+              <a href={item.href} class="row">
+                <span class="title" data-scramble={item.title}>
+                  {item.title}
+                </span>
                 <span class="blurb">{item.blurb}</span>
+                <span class="tick" aria-hidden="true" />
               </a>
             </li>
           ))
@@ -85,37 +111,43 @@ const play = [
       </ul>
     </section>
 
-    <section class="block contrib" aria-labelledby="oss-h">
+    <section class="block" aria-labelledby="oss-h">
       <h2 id="oss-h">Elsewhere</h2>
-      <ul class="elsewhere">
-        <li>
+      <ul>
+        <li style={`--i:${tools.length + play.length}`}>
           <a
+            class="row"
             href="https://github.com/etcd-io/etcd/pulls?q=is%3Apr+author%3Amingl1"
             target="_blank"
             rel="noopener noreferrer"
           >
-            <span class="title">etcd</span>
+            <span class="title" data-scramble="etcd">etcd</span>
             <span class="blurb">Kubernetes storage PRs</span>
+            <span class="tick" aria-hidden="true" />
           </a>
         </li>
-        <li>
+        <li style={`--i:${tools.length + play.length + 1}`}>
           <a
+            class="row"
             href="https://github.com/pear-devs/pear-desktop/pulls?q=is%3Apr+author%3Amingl1"
             target="_blank"
             rel="noopener noreferrer"
           >
-            <span class="title">pear-desktop</span>
+            <span class="title" data-scramble="pear-desktop">pear-desktop</span>
             <span class="blurb">29k+★ desktop app</span>
+            <span class="tick" aria-hidden="true" />
           </a>
         </li>
-        <li>
+        <li style={`--i:${tools.length + play.length + 2}`}>
           <a
+            class="row"
             href="https://github.com/chiral-network/chiral-network/pulls?q=is%3Apr+author%3Atotoro-ming-lin"
             target="_blank"
             rel="noopener noreferrer"
           >
-            <span class="title">chiral-network</span>
+            <span class="title" data-scramble="chiral-network">chiral-network</span>
             <span class="blurb">70+ student capstone</span>
+            <span class="tick" aria-hidden="true" />
           </a>
         </li>
       </ul>
@@ -125,24 +157,62 @@ const play = [
 
 <style>
   .home {
-    width: min(38rem, calc(100% - 2.5rem));
+    --mx: 50%;
+    --my: 20%;
+    position: relative;
+    width: min(40rem, calc(100% - 2.5rem));
     margin: 0 auto;
-    padding: 3.5rem 0 5rem;
+    padding: 3.5rem 0 5.5rem;
     color: var(--gray-200);
+    isolation: isolate;
+  }
+
+  .home::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0;
+    background: radial-gradient(
+      380px 260px at var(--mx) var(--my),
+      color-mix(in srgb, var(--gray-0) 8%, transparent),
+      transparent 72%
+    );
+    transition: opacity 280ms ease;
+  }
+
+  .home[data-alive="1"]::before {
+    opacity: 1;
   }
 
   .intro {
-    margin-bottom: 3.25rem;
+    margin-bottom: 3rem;
   }
 
   .name {
     margin: 0 0 1rem;
     font-family: var(--font-body);
-    font-size: clamp(1.75rem, 4vw, 2rem);
+    font-size: clamp(2rem, 5vw, 2.6rem);
     font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1.15;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
     color: var(--gray-0);
+  }
+
+  .name-letters {
+    display: inline-flex;
+    flex-wrap: wrap;
+  }
+
+  .name-letters .ch {
+    display: inline-block;
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .name-letters .sp {
+    width: 0.35em;
   }
 
   .bio {
@@ -150,7 +220,36 @@ const play = [
     font-size: 1.05rem;
     line-height: 1.55;
     color: var(--gray-200);
-    max-width: 36em;
+    max-width: 38em;
+  }
+
+  .probe {
+    appearance: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    color: var(--gray-0);
+    font: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--gray-0) 28%, transparent);
+    text-underline-offset: 0.18em;
+    transition:
+      color 160ms ease,
+      text-decoration-color 160ms ease;
+  }
+
+  .probe:hover,
+  .probe:focus-visible {
+    color: var(--accent-regular);
+    text-decoration-color: currentColor;
+    outline: none;
+  }
+
+  :global(.theme-dark) .probe:hover,
+  :global(.theme-dark) .probe:focus-visible {
+    color: var(--accent-dark);
   }
 
   .meta {
@@ -160,6 +259,7 @@ const play = [
     margin: 0;
     font-size: 0.9rem;
     color: var(--gray-400);
+    font-variant-numeric: tabular-nums;
   }
 
   .meta a {
@@ -175,15 +275,16 @@ const play = [
   }
 
   .block {
-    margin-bottom: 2.75rem;
+    margin-bottom: 2.5rem;
   }
 
   .block h2 {
-    margin: 0 0 0.85rem;
+    margin: 0 0 0.75rem;
     font-family: var(--font-body);
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 600;
-    letter-spacing: 0.01em;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     color: var(--gray-400);
   }
 
@@ -193,59 +294,162 @@ const play = [
     padding: 0;
   }
 
-  .block li + li {
-    margin-top: 0.15rem;
+  .block li {
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 180ms ease;
+    transition-delay: calc(60ms * var(--i, 0) + 80ms);
   }
 
-  .block a {
+  .home[data-ready="1"] .block li,
+  .home[data-ready="1"] .intro {
+    opacity: 1;
+    transform: none;
+  }
+
+  .intro {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .row {
+    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 0.1rem 1.25rem;
-    padding: 0.55rem 0;
+    gap: 0.15rem 1.25rem;
+    padding: 0.7rem 0.55rem 0.7rem 0.65rem;
+    margin: 0 -0.55rem;
     text-decoration: none;
     color: inherit;
-    border-radius: 0.25rem;
+    border-radius: 0.45rem;
+    transition:
+      background-color 180ms ease,
+      transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   @media (min-width: 560px) {
-    .block a {
-      grid-template-columns: minmax(9rem, 0.42fr) minmax(0, 1fr);
+    .row {
+      grid-template-columns: minmax(11.5rem, 0.42fr) minmax(0, 1fr) auto;
       align-items: baseline;
     }
   }
 
   .title {
-    font-size: 1.02rem;
+    font-size: 1.05rem;
     font-weight: 600;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
     color: var(--gray-0);
+    font-variant-ligatures: none;
   }
 
   .blurb {
-    font-size: 0.98rem;
+    font-size: 0.97rem;
     line-height: 1.4;
     color: var(--gray-400);
+    transition: color 160ms ease;
   }
 
-  .block a:hover .title,
-  .block a:focus-visible .title {
-    text-decoration: underline;
-    text-underline-offset: 0.18em;
+  .tick {
+    display: none;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-right: 1.5px solid var(--gray-0);
+    border-bottom: 1.5px solid var(--gray-0);
+    transform: rotate(-45deg) translateX(-4px);
+    opacity: 0;
+    transition:
+      opacity 160ms ease,
+      transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .block a:hover .blurb,
-  .block a:focus-visible .blurb {
-    color: var(--gray-300);
+  @media (min-width: 560px) {
+    .tick {
+      display: inline-block;
+      justify-self: end;
+      align-self: center;
+    }
   }
 
-  .block a:focus-visible {
-    outline: 2px solid color-mix(in srgb, var(--gray-0) 35%, transparent);
-    outline-offset: 3px;
+  .row:hover,
+  .row:focus-visible,
+  .home[data-probe="findmytt"] [data-row="findmytt"] .row,
+  .home[data-probe="mix"] [data-row="mix"] .row,
+  .home[data-probe="lenses"] [data-row="lenses"] .row,
+  .home[data-probe="loldle"] [data-row="loldle"] .row,
+  .home[data-pulse="findmytt"] [data-row="findmytt"] .row,
+  .home[data-pulse="mix"] [data-row="mix"] .row,
+  .home[data-pulse="lenses"] [data-row="lenses"] .row,
+  .home[data-pulse="loldle"] [data-row="loldle"] .row {
+    background: color-mix(in srgb, var(--gray-0) 5%, transparent);
+    transform: translateX(4px);
+    outline: none;
+  }
+
+  .row:hover .blurb,
+  .row:focus-visible .blurb,
+  .home[data-probe="findmytt"] [data-row="findmytt"] .blurb,
+  .home[data-probe="mix"] [data-row="mix"] .blurb,
+  .home[data-probe="lenses"] [data-row="lenses"] .blurb,
+  .home[data-probe="loldle"] [data-row="loldle"] .blurb,
+  .home[data-pulse="findmytt"] [data-row="findmytt"] .blurb,
+  .home[data-pulse="mix"] [data-row="mix"] .blurb,
+  .home[data-pulse="lenses"] [data-row="lenses"] .blurb,
+  .home[data-pulse="loldle"] [data-row="loldle"] .blurb {
+    color: var(--gray-200);
+  }
+
+  .row:hover .tick,
+  .row:focus-visible .tick,
+  .home[data-pulse="findmytt"] [data-row="findmytt"] .tick,
+  .home[data-pulse="mix"] [data-row="mix"] .tick,
+  .home[data-pulse="lenses"] [data-row="lenses"] .tick,
+  .home[data-pulse="loldle"] [data-row="loldle"] .tick {
+    opacity: 1;
+    transform: rotate(-45deg) translateX(0);
+  }
+
+  .home[data-pulse="findmytt"] [data-row="findmytt"] .row,
+  .home[data-pulse="mix"] [data-row="mix"] .row,
+  .home[data-pulse="lenses"] [data-row="lenses"] .row,
+  .home[data-pulse="loldle"] [data-row="loldle"] .row {
+    animation: row-pulse 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes row-pulse {
+    0% {
+      background: color-mix(in srgb, var(--accent-regular) 18%, transparent);
+    }
+    100% {
+      background: color-mix(in srgb, var(--gray-0) 5%, transparent);
+    }
+  }
+
+  .row:focus-visible {
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--gray-0) 35%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .intro,
+    .block li,
+    .name-letters .ch,
+    .row,
+    .tick,
+    .home::before {
+      transition: none !important;
+      transform: none !important;
+      opacity: 1 !important;
+    }
   }
 
   @media (min-width: 720px) {
     .home {
-      padding-top: 4.5rem;
+      padding-top: 4.25rem;
     }
   }
 </style>
