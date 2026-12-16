@@ -1,229 +1,245 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-
-import Hero from "../components/Hero.astro";
 import { fade } from "astro:transitions";
 ---
 
 <BaseLayout title="About | Ming Lin" description="About Ming Lin">
-  <div class="stack gap-20" transition:animate={fade({ duration: "2s" })}>
-    <main class="wrapper about">
-      <Hero
-        title="About"
-        tagline="Thanks for stopping by. Read below to learn more about myself and my background."
-      >
-        <img src="/assets/portrait.jpg" alt="Ming Lin" />
-      </Hero>
+  <main class="about" transition:animate={fade({ duration: "0.45s" })}>
+    <header class="intro">
+      <h1>About</h1>
+      <p>
+        A short background on where I’ve been and what I’m building.
+      </p>
+      <img src="/assets/portrait.jpg" alt="Ming Lin" width="640" height="800" />
+    </header>
 
-      <section>
-        <h2 class="section-title">Background</h2>
-        <div class="content">
-          <p>
-            I’m Ming Lin — an undergraduate student at Stony Brook University
-            majoring in <strong>Computer Science</strong> and
-            <strong>Applied Mathematics & Statistics</strong>. I enjoy working
-            where systems engineering, data, and machine learning intersect. My
-            interests include machine learning, distributed systems, computer
-            vision, and large-scale data processing.
-          </p>
-          <p>
-            I’m currently an <strong>undergraduate researcher</strong> working with
-            <strong>Professor Jun Wang</strong> on developing a data analysis GUI
-            to support large-scale microarray processing and biomarker distribution
-            analysis on tissue samples.
-          </p>
-          <ul class="research-list">
-            <li>
-              Optimized image processing pipelines using OpenCV and
-              scikit-learn, reducing processing time from 20+ hours to under 1
-              hour.
-            </li>
-            <li>
-              Enhanced detection accuracy with a novel machine learning–based
-              method, reducing error rates from 5–20% to under 1% across 10
-              datasets.
-            </li>
-          </ul>
-          <p>
-            Outside of research, I’ve contributed to open-source projects like
-            <strong>etcd</strong> (a CNCF project, 50k+⭐) and
-            <strong>pear-desktop</strong> (29k⭐).
-          </p>
-          <p>
-            My personal work spans from full-stack web apps and backend services
-            using <strong>FastAPI</strong>, <strong>Celery</strong>, and <strong
-              >Redis</strong
-            >, to data visualization and AI-based search tools. I enjoy creating
-            applications that solve my own and others' problems.
-          </p>
-          <p>
-            I have a strong foundation in Python, TypeScript, and various cloud
-            and DevOps technologies, with a proven ability to optimize complex
-            systems and deliver robust software solutions. I enjoy tackling
-            challenging problems, whether it's reducing a 20-hour data
-            processing pipeline to under an hour or architecting a
-            microservices-based video platform to handle high traffic.
-          </p>
-        </div>
-      </section>
-      <section>
-        <h2 class="section-title">Work Experience</h2>
-        <div class="content">
-          <h3>
-            Software Engineer -- Research @ Multiplex Biotechnology Laboratory
-          </h3>
-          <p class="details">May 2025 -- Present</p>
-          <ul>
-            <li>
-              Developed a Python-based data visualization and analysis tool to
-              support large-scale microarray processing and biomarker
-              distribution analysis on tissue samples.
-            </li>
-            <li>
-              Optimized image processing pipelines using OpenCV and
-              scikit-learn, incorporating data structures like quadtrees to cut
-              processing time from 20+ hours to under 1 hour.
-            </li>
-            <li>
-              Enhanced detection accuracy by identifying 500k additional ROIs,
-              reducing error rates from 5--15% to under 3%.
-            </li>
-          </ul>
-        </div>
-      </section>
+    <section aria-labelledby="bg-h">
+      <h2 id="bg-h">Background</h2>
+      <div class="content">
+        <p>
+          I’m Ming Lin — a software engineer at <strong>Epic Systems</strong> in
+          Verona, WI. I graduated from <strong>Stony Brook University</strong> with a
+          B.S. in <strong>Computer Science</strong> and
+          <strong>Applied Mathematics</strong> (Magna Cum Laude, May 2026). I like
+          work that sits at the intersection of systems, data, and ML — especially
+          when it turns messy pipelines into something people actually use.
+        </p>
+        <p>
+          I’m also a researcher with the
+          <strong>Multiplex Biotechnology Laboratory</strong> at Stony Brook,
+          building tools for large-scale microarray processing and spatial
+          proteomics analysis. That work co-authored a paper published at
+          <em>Biosensors</em>.
+        </p>
+        <ul>
+          <li>
+            Rebuilt the data processing pipeline with OpenCV and scikit-learn,
+            cutting batch analysis from 20+ hours to under 1 hour (~95% faster).
+          </li>
+          <li>
+            Finetuned ML segmentation on synthetic data, dropping error rates from
+            ~20% to under 1% for reliable downstream analysis.
+          </li>
+          <li>
+            Swapped TensorFlow inference for OpenVINO to lighten dependencies and
+            speed up CPU inference.
+          </li>
+        </ul>
+        <p>
+          Outside of work I’ve shipped tools for friends and myself — semantic
+          video search, a Chrome extension that turned YouTube Mixes into permanent
+          playlists (2,000+ users), and a League of Legends Discord game
+          (1,000+ users across 100+ servers) — and contributed to open source like
+          <strong>etcd</strong> (CNCF / Kubernetes storage) and
+          <strong>chiral-network</strong>.
+        </p>
+      </div>
+    </section>
 
-      <section>
-        <h2 class="section-title">Education</h2>
-        <div class="content">
-          <p>
-            <strong>Stony Brook University</strong><br />
-            B.S. in Computer Science and Applied Mathematics & Statistics
-            <br />
-            <em>Class of 2026 • GPA: 3.85/4.0</em>
-          </p>
-        </div>
-      </section>
+    <section aria-labelledby="work-h">
+      <h2 id="work-h">Work</h2>
+      <div class="content">
+        <h3>Software Engineer @ Epic Systems</h3>
+        <p class="details">July 2026 — Present · Verona, WI</p>
+        <ul>
+          <li>
+            Improving healthcare reporting so managers can track staff productivity
+            and value-based contract performance — surfacing ROI on staff investment
+            and feature adoption.
+          </li>
+          <li>
+            Presented a development roadmap to executives to align on milestones,
+            gather stakeholder feedback, and iterate feature priorities.
+          </li>
+          <li>
+            Ramped quickly on large production codebases, diagnosing and fixing
+            high-priority bugs that affect reliability and day-to-day UX.
+          </li>
+        </ul>
 
-      <section>
-        <h2 class="section-title">Skills</h2>
-        <div class="content">
-          <p>
-            <strong>Languages:</strong> Python, TypeScript, JavaScript, SQL, Rust,
-            Go<br />
-            <strong>Frameworks:</strong> FastAPI, React, Next.js<br />
-            <strong>Tools & Infra:</strong> Kubernetes, Docker, Celery, Redis, Traefik,
-            AWS, Vercel<br />
-            <strong>Other:</strong> Data visualization, NLP, Computer Vision
-          </p>
-        </div>
-      </section>
+        <h3 class="role-gap">
+          Researcher — Software Development @ Multiplex Biotechnology Laboratory
+        </h3>
+        <p class="details">May 2025 — Current · Stony Brook, NY</p>
+        <ul>
+          <li>
+            Rebuilt the lab’s data processing pipeline (OpenCV, scikit-learn) to
+            optimize batch analysis from 20+ hours to under 1 hour.
+          </li>
+          <li>
+            Finetuned ML-based segmentation with synthetic data, reducing error
+            rates from 20% to under 1%.
+          </li>
+          <li>
+            Replaced TensorFlow inference with OpenVINO for lighter, faster CPU
+            inference; met regularly with researchers to ship UI iterations that
+            drove adoption.
+          </li>
+        </ul>
+      </div>
+    </section>
 
-      <section>
-        <h2 class="section-title">Currently</h2>
-        <div class="content">
-          <p>
-            I’m contributing to <strong>etcd</strong> and exploring the ins and outs
-            of <strong>Cloud Native Computing Foundation (CNCF)</strong> tools to
-            deepen my understanding of distributed systems and reliability engineering.
-            My goal is to build a strong foundation for
-            <strong>Site Reliability Engineering (SRE)</strong> while working toward
-            a long-term path in <strong>AI infrastructure</strong>.
-          </p>
-        </div>
-      </section>
-    </main>
-  </div>
+    <section aria-labelledby="edu-h">
+      <h2 id="edu-h">Education</h2>
+      <div class="content">
+        <p>
+          <strong>Stony Brook University</strong><br />
+          B.S. in Computer Science and Applied Mathematics — Magna Cum Laude<br />
+          <em>May 2026 · Stony Brook, NY</em>
+        </p>
+        <p>
+          Coursework: Cloud Computing, Graduate Computer Vision, Operating Systems,
+          Data Visualization.
+        </p>
+        <p>
+          Programs: Google Code2Career (Google SRE mentor); AWS AI Programming
+          Nanodegrees (top 1% of learners).
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="skills-h">
+      <h2 id="skills-h">Skills</h2>
+      <div class="content">
+        <p>
+          <strong>Languages:</strong> Python, TypeScript, JavaScript, SQL, Rust, C,
+          Go, Bash<br />
+          <strong>Frontend &amp; Backend:</strong> React, Next.js, FastAPI, Flask,
+          PostgreSQL, MongoDB, Redis, REST APIs<br />
+          <strong>Cloud, Infra &amp; AI:</strong> AWS (Lambda, S3, SQS), GCP (Vertex
+          AI), Docker, Ansible, OpenTelemetry, Honeycomb, OpenCV, Scikit-learn
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="now-h">
+      <h2 id="now-h">Currently</h2>
+      <div class="content">
+        <p>
+          Building reporting products at <strong>Epic</strong>, staying close to
+          the Multiplex lab’s spatial proteomics tooling, and keeping a hand in
+          open source and small side tools when something scratches my own itch.
+        </p>
+      </div>
+    </section>
+  </main>
 </BaseLayout>
 
 <style>
-  .research-list {
-    list-style-type: disc;
-    margin-left: 1.5rem;
-    padding-left: 0.5rem;
-    line-height: 1.6;
-  }
-
-  .research-list li {
-    margin-bottom: 0.5rem;
-  }
   .about {
-    display: flex;
-    flex-direction: column;
-    gap: 3.5rem;
-  }
-
-  img {
-    margin-top: 1.5rem;
-    border-radius: 1.5rem;
-    box-shadow: var(--shadow-md);
-    width: 100%;
-    height: auto;
-  }
-
-  section {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
+    width: min(40rem, calc(100% - 2.5rem));
+    margin: 0 auto;
+    padding: 3.5rem 0 5.5rem;
     color: var(--gray-200);
   }
 
-  .section-title {
-    grid-column-start: 1;
-    font-size: var(--text-xl);
+  .intro {
+    margin-bottom: 2.75rem;
+  }
+
+  .intro h1 {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-body);
+    font-size: clamp(1.75rem, 4vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
     color: var(--gray-0);
   }
 
-  .content {
-    grid-column: 2 / 4;
+  .intro p {
+    margin: 0 0 1.5rem;
+    color: var(--gray-400);
+    font-size: 1.02rem;
+    line-height: 1.5;
+  }
+
+  .intro img {
+    display: block;
     width: 100%;
+    max-width: 22rem;
+    height: auto;
+    border-radius: 0.35rem;
+  }
+
+  section {
+    margin-bottom: 2.5rem;
+  }
+
+  h2 {
+    margin: 0 0 0.85rem;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+  }
+
+  .content {
+    font-size: 1.02rem;
+    line-height: 1.55;
   }
 
   .content h3 {
+    margin: 0;
+    font-size: 1.05rem;
     font-weight: 600;
-    color: var(--gray-100);
+    letter-spacing: -0.015em;
+    color: var(--gray-0);
   }
 
   .content .details {
-    color: var(--gray-300);
-    font-size: var(--text-sm);
+    margin: 0.2rem 0 0.65rem;
+    color: var(--gray-400);
+    font-size: 0.9rem;
+  }
+
+  .content .role-gap {
+    margin-top: 1.75rem;
+  }
+
+  .content p + p {
+    margin-top: 0.75rem;
   }
 
   .content ul {
     list-style: disc;
-    padding-left: 1.25rem;
+    margin: 0.75rem 0;
+    padding-left: 1.2rem;
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.45rem;
+    color: var(--gray-300);
   }
 
-  .content p + p {
-    margin-top: 0.5rem;
+  .content strong {
+    color: var(--gray-0);
+    font-weight: 600;
   }
 
-  .content :global(a) {
-    text-decoration: 1px solid underline transparent;
-    text-underline-offset: 0.25em;
-    transition: text-decoration-color var(--theme-transition);
-  }
-
-  .content :global(a:hover),
-  .content :global(a:focus) {
-    text-decoration-color: currentColor;
-  }
-
-  @media (min-width: 50em) {
+  @media (min-width: 720px) {
     .about {
-      display: grid;
-      grid-template-columns: 1fr 60% 1fr;
-    }
-
-    .about > :global(:first-child) {
-      grid-column-start: 2;
-    }
-
-    section {
-      display: contents;
-      font-size: var(--text-lg);
+      padding-top: 4.25rem;
     }
   }
 </style>

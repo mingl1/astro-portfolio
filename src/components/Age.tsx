@@ -1,20 +1,27 @@
 import { useState, useEffect } from "react";
 
+const BIRTH_MS = 1080550800000;
+const YEAR_MS = 1000 * 60 * 60 * 24 * 365.25;
+
+function yearsSinceBirth(now = Date.now()) {
+  return (now - BIRTH_MS) / YEAR_MS;
+}
+
 const Age = () => {
-  const [age, setAge] = useState("0");
+  const [age, setAge] = useState(() => yearsSinceBirth().toFixed(2));
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      const time =
-        (new Date().getTime() - new Date(1080550800000).getTime()) /
-        (1000 * 60 * 60 * 24 * 365.25);
-      setAge(time.toString().substring(0, 12));
-    }, 50);
-    return () => {
-      clearInterval(interval);
-    };
+    const tick = () => setAge(yearsSinceBirth().toFixed(2));
+    tick();
+    const interval = setInterval(tick, 1000);
+    return () => clearInterval(interval);
   }, []);
-  return <time dateTime={age}>{age}</time>;
+
+  return (
+    <time dateTime={age} title="Age in years">
+      {age} y/o
+    </time>
+  );
 };
 
 export default Age;

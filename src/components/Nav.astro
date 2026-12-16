@@ -297,7 +297,7 @@ const iconLinks: {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      padding: 2.5rem 5rem;
+      padding: 1.75rem clamp(1.5rem, 5vw, 5rem);
       gap: 1rem;
     }
 
@@ -313,43 +313,45 @@ const iconLinks: {
       display: contents;
     }
 
+    /* Plain text nav — no glass pill / glow (less template) */
     .nav-items {
       position: relative;
       flex-direction: row;
-      font-size: var(--text-sm);
-      border-radius: 999rem;
+      align-items: center;
+      gap: 0.15rem;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 500;
+      border-radius: 0;
       border: 0;
-      padding: 0.5rem 0.5625rem;
-      background: radial-gradient(var(--gray-900), var(--gray-800) 150%);
-      box-shadow: var(--shadow-md);
+      padding: 0;
+      background: transparent;
+      box-shadow: none;
     }
 
     .nav-items::before {
-      position: absolute;
-      inset: -1px;
-      content: "";
-      background: var(--gradient-stroke);
-      border-radius: 999rem;
-      z-index: -1;
+      content: none;
     }
 
     .link {
-      padding: 0.5rem 1rem;
-      border-radius: 999rem;
-      transition:
-        color var(--theme-transition),
-        background-color var(--theme-transition);
+      padding: 0.4rem 0.7rem;
+      border-radius: 0;
+      color: var(--gray-400);
+      transition: color var(--theme-transition);
     }
 
     .link:hover,
     .link:focus {
-      color: var(--gray-100);
-      background-color: var(--accent-subtle-overlay);
+      color: var(--gray-0);
+      background-color: transparent;
     }
 
     .link.active {
-      color: var(--accent-text-over);
-      background-color: var(--accent-regular);
+      color: var(--gray-0);
+      background-color: transparent;
+      text-decoration: underline;
+      text-underline-offset: 0.28em;
+      text-decoration-thickness: 1px;
     }
 
     .menu-footer {
@@ -364,6 +366,15 @@ const iconLinks: {
 
     .socials {
       display: none;
+    }
+
+    .social {
+      color: var(--gray-400);
+    }
+
+    .social:hover,
+    .social:focus {
+      color: var(--gray-0);
     }
   }
 

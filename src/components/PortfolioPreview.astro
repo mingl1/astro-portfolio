@@ -10,7 +10,7 @@ const slug = Astro.props.project.id.split(".")[0];
 ---
 
 <!-- href={`/work/${slug}`} -->
-<a class="card" href={`/work/${slug}`} target="_blank">
+<a class="card" href={`/work/${slug}`}>
   <img
     src={data.img}
     alt={data.img_alt || ""}

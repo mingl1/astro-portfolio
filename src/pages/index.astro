@@ -1,507 +1,468 @@
 ---
-// Layout import — provides basic page elements: <head>, <nav>, <footer> etc.
 import BaseLayout from "../layouts/BaseLayout.astro";
-import MyCalendar from "../components/MyCalendar";
 import Age from "../components/Age";
+import HomeAlive from "../components/HomeAlive";
 import { fade } from "astro:transitions";
-// Component Imports
-// Content Fetching: List four most recent work projects
-// const projects = (await getCollection("work"))
-//   .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
-//   .slice(0, 4);
 
-// Full Astro Component Syntax:
-// https://docs.astro.build/basics/astro-components/
+const tools = [
+  {
+    id: "findmytt",
+    href: "https://www.findmytt.com/",
+    external: true,
+    title: "FindMytt",
+    blurb: "Search the TikToks you saved and forgot",
+  },
+  {
+    id: "mix",
+    href: "https://chromewebstore.google.com/detail/youtube-mix-to-shareable/obkpamjhiffmpgafaioanapphpllppmo",
+    external: true,
+    title: "YouTube Mix Converter",
+    blurb: "Shareable playlists · 2,000+ users",
+  },
+  {
+    id: "lenses",
+    href: "/work/lol",
+    title: "League of Lenses",
+    blurb: "Landscape LoL clips into vertical shorts",
+  },
+];
+
+const play = [
+  {
+    id: "loldle",
+    href: "/work/loldle",
+    title: "Loldle",
+    blurb: "Discord bot · 100+ servers, 1,000+ users",
+  },
+];
+
+const name = "Ming Lin";
 ---
 
-<BaseLayout>
-  <section
-    class="top-area narrow-width flex flex-col items-center justify-center"
-    transition:animate={fade({ duration: "2s" })}
-  >
-    <div class="container relative z-30 mx-auto px-4 py-16">
-      <header class="mb-16 text-center">
-        <h1>
-          <span
-            class="text-purple-500 [text-shadow:_2px_2px_0_#4C1D95] transform -skew-x-6 inline-block"
-            >Things</span
-          > by Ming
-        </h1>
-      </header>
-      <div class="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
-        <a
-          href="https://www.findmytt.com"
-          referrerpolicy="no-referrer"
-          target="_blank"
-        >
-          <div
-            class="bg-gradient-to-br from-gray-800 via-gray-900 to-gray-800 border border-gray-700 shadow-lg h-full rounded-md border-sh-border hover:shadow-xl transition-all duration-300 hover:scale-[1.02] hover:border-[#2af0ea] group"
-          >
-            <div class="flex flex-col space-y-1.5 p-6">
-              <h1>
-                FindMy<span
-                  class="text-[#fe2858] [text-shadow:_2px_2px_0_#2af0ea] transform -skew-x-12 inline-block group-hover:scale-110 transition-transform duration-300"
-                  >tt</span
-                >
-              </h1>
-              <p
-                class="group-hover:text-gray-300 transition-colors duration-300"
-              >
-                Never lose a TikTok again
-              </p>
-            </div>
-          </div>
-        </a>
-        <a
-          href="https://chromewebstore.google.com/detail/youtube-mix-to-shareable/obkpamjhiffmpgafaioanapphpllppmo?authuser=1&hl=en"
-          referrerpolicy="no-referrer"
-          target="_blank"
-          class="relative"
-        >
-          <div
-            class="relative bg-gradient-to-br from-gray-800 via-gray-900 to-gray-800 border border-gray-700 shadow-lg h-full rounded-md border-sh-border hover:shadow-xl transition-all duration-300 hover:scale-[1.02] hover:border-red-600 group"
-          >
-            <div class="flex flex-col space-y-1.5 p-6">
-              <h1>
-                <span
-                  class="text-red-600 [text-shadow:_2px_2px_0_#8B0000] transform -skew-x-6 inline-block group-hover:scale-110 transition-transform duration-300"
-                  >YouTube</span
-                > Mix Converter
-              </h1>
-              <p
-                class="group-hover:text-gray-300 transition-colors duration-300"
-              >
-                Share YT Mixes with friends, bots and yt-dlp
-              </p>
-            </div>
-            <div
-              class="-top-8 -right-14 rotate-45 hidden absolute group-hover:block"
-            >
-              <p>1,000+ Users</p>
-            </div>
-          </div>
-        </a>
-        <a
-          href="https://league-of-lenses.vercel.app/"
-          referrerpolicy="no-referrer"
-          target="_blank"
-        >
-          <div
-            class="bg-gradient-to-br from-gray-800 via-gray-900 to-gray-800 border border-gray-700 shadow-lg h-full rounded-md border-sh-border hover:shadow-xl transition-all duration-300 hover:scale-[1.02] hover:border-amber-700 group"
-          >
-            <div class="flex flex-col space-y-1.5 p-6">
-              <h1>
-                <span
-                  class="text-amber-700 [text-shadow:_2px_2px_0_#8B4513] transform -skew-x-6 inline-block group-hover:scale-110 transition-transform duration-300"
-                  >League</span
-                > of Lenses
-              </h1>
-              <p
-                class="group-hover:text-gray-300 transition-colors duration-300"
-              >
-                Helped me drive 100k views on my Youtube channel
-              </p>
-            </div>
-          </div>
-        </a>
+<BaseLayout calm>
+  <main class="home" transition:animate={fade({ duration: "0.45s" })}>
+    <HomeAlive client:load />
 
-        <a
-          href="https://discord.com/oauth2/authorize?client_id=946477339947204618&scope=bot&permissions=3072&integration_type=0"
-          referrerpolicy="no-referrer"
-          target="_blank"
-          class="relative"
+    <header class="intro">
+      <h1 class="name" aria-label={name}>
+        <span class="name-letters" aria-hidden="true">
+          {
+            name.split("").map((ch) =>
+              ch === " " ? (
+                <span class="sp"> </span>
+              ) : (
+                <span class="ch">{ch}</span>
+              ),
+            )
+          }
+        </span>
+      </h1>
+      <p class="bio">
+        Software engineer at Epic. CS &amp; Applied Math at Stony Brook
+        (Magna Cum Laude). I still make tools for myself and friends —
+        <button type="button" class="probe" data-probe="findmytt">bookmark search</button>,
+        <button type="button" class="probe" data-probe="lenses">clip editing</button>,
+        <button type="button" class="probe" data-probe="mix">shareable playlists</button>
+        — and sometimes games like
+        <button type="button" class="probe" data-probe="loldle">Loldle</button>.
+      </p>
+      <p class="meta">
+        <span>Epic Systems · Madison</span>
+        <Age client:only="react" />
+        <a href="https://github.com/mingl1" target="_blank" rel="noopener noreferrer"
+          >github/mingl1</a
         >
-          <div
-            class="relative bg-gradient-to-br from-gray-800 via-gray-900 to-gray-800 border border-gray-700 shadow-lg h-full rounded-md border-sh-border hover:shadow-xl transition-all duration-300 hover:scale-[1.02] hover:border-yellow-500 group"
-          >
-            <div class="flex flex-col space-y-1.5 p-6">
-              <h1>
-                <span
-                  class="text-yellow-500 [text-shadow:_2px_2px_0_#854D0E] transform -skew-x-6 inline-block group-hover:scale-110 transition-transform duration-300"
-                  >Lol</span
-                >dle
-              </h1>
-              <p
-                class="group-hover:text-gray-300 transition-colors duration-300"
-              >
-                Daily League champion guessing as a Discord Activity
-              </p>
-            </div>
-            <div
-              class="-top-8 -right-14 rotate-45 hidden absolute group-hover:block"
-            >
-              <p>80+ servers · 1.6k+ players</p>
-            </div>
-          </div>
-        </a>
+      </p>
+    </header>
 
-        <a
-          href="https://pagemark.vercel.app/"
-          referrerpolicy="no-referrer"
-          target="_blank"
-        >
-          <div
-            class="bg-gradient-to-br from-gray-800 via-gray-900 to-gray-800 border border-gray-700 shadow-lg h-full rounded-md border-sh-border hover:shadow-xl transition-all duration-300 hover:scale-[1.02] hover:border-blue-500 group"
-          >
-            <div class="flex flex-col space-y-1.5 p-6">
-              <h1>
-                Page<span
-                  class="text-blue-500 [text-shadow:_2px_2px_0_#1E3A8A] transform -skew-x-6 inline-block group-hover:scale-110 transition-transform duration-300"
-                  >Mark</span
-                >
-              </h1>
-              <p
-                class="group-hover:text-gray-300 transition-colors duration-300"
+    <section class="block" aria-labelledby="tools-h">
+      <h2 id="tools-h">Tools</h2>
+      <ul>
+        {
+          tools.map((item, i) => (
+            <li style={`--i:${i}`} data-row={item.id}>
+              <a
+                href={item.href}
+                class="row"
+                target={item.external ? "_blank" : undefined}
+                rel={item.external ? "noopener noreferrer" : undefined}
               >
-                Organize your bookmarks
-              </p>
-            </div>
-          </div>
-        </a>
-      </div>
-    </div>
-    <div class="content-group px-8">
-      <div class="radio-area">
-        <!-- <div class="radio-player">
-          <svg
-            class="circle"
-            viewBox="0 0 100 100"
-            xmlns="http://www.w3.org/2000/svg"
-            style="stroke-dashoffset: 824.879;"
-            ><circle cx="50" cy="50" r="45"></circle></svg
-          ><button
-            aria-label="Play or pause radio player"
-            type="button"
-            title="Play (started in 4 hours)"
-            ><svg
-              viewBox="0 0 34 42"
-              xmlns="http://www.w3.org/2000/svg"
-              class="play-icon"
-              ><path d="m0 0v42l34-21z" fill-rule="evenodd"></path></svg
-            ></button
-          ><audio src="https://netilradio.out.airtime.pro/netilradio_a"></audio>
-        </div> -->
+                <span class="title" data-scramble={item.title}>
+                  {item.title}
+                </span>
+                <span class="blurb">{item.blurb}</span>
+                <span class="tick" aria-hidden="true" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
 
-        <div class="schedule-container">
-          <div class="schedule-current">
-            <div
-              aria-live="polite"
-              class="schedule-title alpha is-live"
-              role="status"
-            >
-              <a target="_blank" href="https://github.com/mingl1">mingl1</a>
-            </div>
-          </div>
-          <div class="schedule-upcoming">
-            <div class="time-container is-detailed">
-              <div class="time-explained">Senior, 3.85</div>
-              <Age client:only="react" />
-            </div><div class="schedule-next-title">CSE & AMS @ SBU</div>
-          </div>
-        </div>
-      </div>
-      <div class="dots-container flex flex-col">
-        <div class="repo-badges">
+    <section class="block" aria-labelledby="play-h">
+      <h2 id="play-h">Play</h2>
+      <ul>
+        {
+          play.map((item, i) => (
+            <li style={`--i:${tools.length + i}`} data-row={item.id}>
+              <a href={item.href} class="row">
+                <span class="title" data-scramble={item.title}>
+                  {item.title}
+                </span>
+                <span class="blurb">{item.blurb}</span>
+                <span class="tick" aria-hidden="true" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="block" aria-labelledby="oss-h">
+      <h2 id="oss-h">Elsewhere</h2>
+      <ul>
+        <li style={`--i:${tools.length + play.length}`}>
           <a
+            class="row"
             href="https://github.com/etcd-io/etcd/pulls?q=is%3Apr+author%3Amingl1"
-            class="repo-badge"
             target="_blank"
             rel="noopener noreferrer"
           >
-            <img
-              src="https://github.com/etcd-io.png"
-              alt="etcd-io"
-              class="repo-avatar"
-            />
-            <span>@etcd-io (K8S)</span>
+            <span class="title" data-scramble="etcd">etcd</span>
+            <span class="blurb">Kubernetes storage PRs</span>
+            <span class="tick" aria-hidden="true" />
           </a>
+        </li>
+        <li style={`--i:${tools.length + play.length + 1}`}>
           <a
+            class="row"
             href="https://github.com/pear-devs/pear-desktop/pulls?q=is%3Apr+author%3Amingl1"
-            class="repo-badge"
             target="_blank"
             rel="noopener noreferrer"
           >
-            <img
-              src="https://github.com/pear-devs.png"
-              alt="pear-devs"
-              class="repo-avatar"
-            />
-            <span>@pear-devs (29k+⭐)</span>
+            <span class="title" data-scramble="pear-desktop">pear-desktop</span>
+            <span class="blurb">29k+★ desktop app</span>
+            <span class="tick" aria-hidden="true" />
           </a>
+        </li>
+        <li style={`--i:${tools.length + play.length + 2}`}>
           <a
+            class="row"
             href="https://github.com/chiral-network/chiral-network/pulls?q=is%3Apr+author%3Atotoro-ming-lin"
-            class="repo-badge"
             target="_blank"
             rel="noopener noreferrer"
           >
-            <img
-              src="https://github.com/chiral-network.png"
-              alt="chiral-network"
-              class="repo-avatar"
-            />
-            <span>@chiral-network (70+ student capstone project)</span>
+            <span class="title" data-scramble="chiral-network">chiral-network</span>
+            <span class="blurb">70+ student capstone</span>
+            <span class="tick" aria-hidden="true" />
           </a>
-        </div>
-        <MyCalendar client:only="react" />
-      </div>
-    </div>
-  </section>
+        </li>
+      </ul>
+    </section>
+  </main>
 </BaseLayout>
 
-<!-- <script is:inline>
-  document.addEventListener('astro:before-preparation', ev => {
-    const originalLoader = ev.loader;
-    ev.loader = async function() {
-      const { startSpinner } = await import('./spinner.js');
-      const stop = startSpinner();
-      await originalLoader();
-      stop();
-    };
-  });
-</script> -->
-
 <style>
-  .repo-badges {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 16px;
-    align-items: center;
+  .home {
+    position: relative;
+    z-index: 1;
+    width: min(40rem, calc(100% - 2.5rem));
+    margin: 0 auto;
+    padding: 3.5rem 0 5.5rem;
+    color: var(--gray-200);
+  }
+
+  /* Full-viewport ink — sits in .backgrounds under content, no column clip */
+  :global(.home-ink) {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      420px 300px at var(--ink-x, 50%) var(--ink-y, 20%),
+      color-mix(in srgb, var(--gray-0) 9%, transparent),
+      transparent 70%
+    );
+    transition: opacity 280ms ease;
+  }
+
+  :global(.home-ink[data-on="1"]) {
+    opacity: 1;
+  }
+
+  :global(.backgrounds > :not(.home-ink)) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .intro {
+    margin-bottom: 3rem;
+  }
+
+  .name {
+    margin: 0 0 1rem;
+    font-family: var(--font-body);
+    font-size: clamp(2rem, 5vw, 2.6rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    color: var(--gray-0);
+  }
+
+  .name-letters {
+    display: inline-flex;
     flex-wrap: wrap;
   }
-  .repo-badge span {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+
+  .name-letters .ch {
+    display: inline-block;
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
   }
 
-  .repo-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 12px;
-    background-color: #1f2937;
-    border: 1px solid #374151;
-    border-radius: 6px;
-    text-decoration: none;
-    color: #e5e7eb;
-    font-size: 14px;
+  .name-letters .sp {
+    width: 0.35em;
+  }
+
+  .bio {
+    margin: 0 0 1.1rem;
+    font-size: 1.05rem;
+    line-height: 1.55;
+    color: var(--gray-200);
+    max-width: 38em;
+  }
+
+  .probe {
+    appearance: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    color: var(--gray-0);
+    font: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--gray-0) 28%, transparent);
+    text-underline-offset: 0.18em;
     transition:
-      background-color 0.2s,
-      border-color 0.2s;
+      color 160ms ease,
+      text-decoration-color 160ms ease;
   }
 
-  .repo-badge:hover {
-    background-color: #374151;
-    border-color: #4b5563;
+  .probe:hover,
+  .probe:focus-visible {
+    color: var(--accent-regular);
+    text-decoration-color: currentColor;
+    outline: none;
   }
 
-  .repo-avatar {
-    width: 20px;
-    height: 20px;
-    border-radius: 3px;
+  :global(.theme-dark) .probe:hover,
+  :global(.theme-dark) .probe:focus-visible {
+    color: var(--accent-dark);
   }
-  a {
-    color: inherit;
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--gray-400);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .meta a {
+    color: var(--gray-300);
     text-decoration: none;
+    text-underline-offset: 0.18em;
   }
 
-  .narrow-width {
-    margin: 0 auto;
-    max-width: 540px;
-    padding: 0 25px;
+  .meta a:hover,
+  .meta a:focus-visible {
+    color: var(--gray-0);
+    text-decoration: underline;
   }
 
-  @media (min-width: 992px) {
-    .narrow-width {
-      max-width: 1050px;
-    }
+  .block {
+    margin-bottom: 2.5rem;
   }
 
-  @media (min-width: 1050px) {
-    .narrow-width {
-      max-width: 1462px;
-    }
+  .block h2 {
+    margin: 0 0 0.75rem;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--gray-400);
   }
 
-  .alpha,
-  h1,
-  h2 {
-    font-size: 1.25rem;
-    font-weight: 700;
-    line-height: 1.4;
-  }
-
-  @media (min-width: 992px) {
-    .alpha,
-    h1,
-    h2 {
-      font-size: 2rem;
-    }
-  }
-
-  .beta,
-  h3,
-  h4 {
-    font-size: 1.2rem;
-  }
-
-  .radio-area,
-  header {
-    position: relative;
-  }
-
-  .radio-area {
-    align-items: flex-start;
-    display: flex;
-  }
-
-  .dots-container {
-    display: flex;
-    justify-content: center;
-  }
-
-  @media (min-width: 580px) {
-    .dots-container {
-      justify-content: space-between;
-    }
-  }
-
-  .dots {
-    background-image: radial-gradient(
-      transparent 30%,
-      #fff calc(30% + 0.5px),
-      #fff calc(30% + 1px),
-      transparent calc(30% + 2px)
-    );
-    background-position: -5px -5px;
-    background-size: 22px 22px;
-    content: "";
-    display: none;
-    height: 232px;
-    margin-top: 100px;
-    width: 298px;
-  }
-
-  @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
-    .dots {
-      background-image: radial-gradient(
-        transparent 30%,
-        #fff calc(30% + 0.5px),
-        #fff calc(30% + 1px),
-        transparent calc(30% + 1.5px)
-      );
-    }
-  }
-
-  .dots:first-child {
-    display: block;
-  }
-
-  @media (min-width: 580px) {
-    .dots {
-      width: 232px;
-    }
-
-    .dots:nth-child(2) {
-      display: block;
-    }
-  }
-
-  @media (min-width: 992px) {
-    .dots {
-      display: block;
-      margin-top: 55px;
-    }
-  }
-
-  body.is-playing-radio .dots {
-    background-image: radial-gradient(
-      #fff calc(30% + 1px),
-      transparent calc(30% + 2px)
-    );
-  }
-
-  @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
-    body.is-playing-radio .dots {
-      background-image: radial-gradient(
-        #fff calc(30% + 1px),
-        transparent calc(30% + 1.5px)
-      );
-    }
-  }
-
-  .top-area {
-    align-items: center;
-    display: flex;
-    margin-top: 50px;
-    min-height: 500px;
-  }
-
-  @media (min-width: 992px) {
-    .top-area {
-      height: calc(100vh - 178px);
-      margin-top: 0;
-    }
-  }
-
-  .content-group {
-    padding-bottom: 4em;
-    width: 100%;
-  }
-
-  .residents-section {
-    border-top: 1px solid #fff;
-  }
-
-  .residents-section-inner {
-    padding-bottom: 4em;
-    padding-top: 4em;
-  }
-
-  @media (min-width: 992px) {
-    .residents-section-inner {
-      display: flex;
-    }
-  }
-
-  .residents-section-inner h3 {
-    margin: 0 0 2em;
-    width: 232px;
-  }
-
-  @media (min-width: 992px) {
-    .residents-section-inner h3 {
-      margin: 0;
-    }
-  }
-
-  .residents-list {
-    -webkit-font-smoothing: antialiased;
-    font-size: 0.8em;
-    line-height: 1.4;
-    list-style-type: none;
+  .block ul {
+    list-style: none;
+    margin: 0;
     padding: 0;
   }
 
-  @media (min-width: 580px) {
-    .residents-list {
-      -webkit-column-count: 2;
-      column-count: 2;
-      -webkit-column-gap: 25px;
-      column-gap: 25px;
+  .block li {
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 180ms ease;
+    transition-delay: calc(60ms * var(--i, 0) + 80ms);
+  }
+
+  .home[data-ready="1"] .block li,
+  .home[data-ready="1"] .intro {
+    opacity: 1;
+    transform: none;
+  }
+
+  .intro {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .row {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem 1.25rem;
+    padding: 0.7rem 0.55rem 0.7rem 0.65rem;
+    margin: 0 -0.55rem;
+    text-decoration: none;
+    color: inherit;
+    border-radius: 0.45rem;
+    transition:
+      background-color 180ms ease,
+      transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (min-width: 560px) {
+    .row {
+      grid-template-columns: minmax(11.5rem, 0.42fr) minmax(0, 1fr) auto;
+      align-items: baseline;
     }
   }
 
-  @media (min-width: 992px) {
-    .residents-list {
-      -webkit-column-count: 3;
-      column-count: 3;
-      margin: 0 0 0 25px;
-      width: calc(100% - 237px);
+  .title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--gray-0);
+    font-variant-ligatures: none;
+  }
+
+  .blurb {
+    font-size: 0.97rem;
+    line-height: 1.4;
+    color: var(--gray-400);
+    transition: color 160ms ease;
+  }
+
+  .tick {
+    display: none;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-right: 1.5px solid var(--gray-0);
+    border-bottom: 1.5px solid var(--gray-0);
+    transform: rotate(-45deg) translateX(-4px);
+    opacity: 0;
+    transition:
+      opacity 160ms ease,
+      transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (min-width: 560px) {
+    .tick {
+      display: inline-block;
+      justify-self: end;
+      align-self: center;
     }
   }
 
-  .residents-list a:hover {
-    text-decoration: underline;
+  .row:hover,
+  .row:focus-visible,
+  .home[data-probe="findmytt"] [data-row="findmytt"] .row,
+  .home[data-probe="mix"] [data-row="mix"] .row,
+  .home[data-probe="lenses"] [data-row="lenses"] .row,
+  .home[data-probe="loldle"] [data-row="loldle"] .row,
+  .home[data-pulse="findmytt"] [data-row="findmytt"] .row,
+  .home[data-pulse="mix"] [data-row="mix"] .row,
+  .home[data-pulse="lenses"] [data-row="lenses"] .row,
+  .home[data-pulse="loldle"] [data-row="loldle"] .row {
+    background: color-mix(in srgb, var(--gray-0) 5%, transparent);
+    transform: translateX(4px);
+    outline: none;
+  }
+
+  .row:hover .blurb,
+  .row:focus-visible .blurb,
+  .home[data-probe="findmytt"] [data-row="findmytt"] .blurb,
+  .home[data-probe="mix"] [data-row="mix"] .blurb,
+  .home[data-probe="lenses"] [data-row="lenses"] .blurb,
+  .home[data-probe="loldle"] [data-row="loldle"] .blurb,
+  .home[data-pulse="findmytt"] [data-row="findmytt"] .blurb,
+  .home[data-pulse="mix"] [data-row="mix"] .blurb,
+  .home[data-pulse="lenses"] [data-row="lenses"] .blurb,
+  .home[data-pulse="loldle"] [data-row="loldle"] .blurb {
+    color: var(--gray-200);
+  }
+
+  .row:hover .tick,
+  .row:focus-visible .tick,
+  .home[data-pulse="findmytt"] [data-row="findmytt"] .tick,
+  .home[data-pulse="mix"] [data-row="mix"] .tick,
+  .home[data-pulse="lenses"] [data-row="lenses"] .tick,
+  .home[data-pulse="loldle"] [data-row="loldle"] .tick {
+    opacity: 1;
+    transform: rotate(-45deg) translateX(0);
+  }
+
+  .home[data-pulse="findmytt"] [data-row="findmytt"] .row,
+  .home[data-pulse="mix"] [data-row="mix"] .row,
+  .home[data-pulse="lenses"] [data-row="lenses"] .row,
+  .home[data-pulse="loldle"] [data-row="loldle"] .row {
+    animation: row-pulse 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes row-pulse {
+    0% {
+      background: color-mix(in srgb, var(--accent-regular) 28%, transparent);
+    }
+    100% {
+      background: color-mix(in srgb, var(--gray-0) 5%, transparent);
+    }
+  }
+
+  .row:focus-visible {
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--gray-0) 35%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .intro,
+    .block li,
+    .name-letters .ch,
+    .row,
+    .tick {
+      transition: none !important;
+      transform: none !important;
+      opacity: 1 !important;
+    }
+
+    :global(.home-ink) {
+      display: none !important;
+    }
+  }
+
+  @media (min-width: 720px) {
+    .home {
+      padding-top: 4.25rem;
+    }
   }
 </style>
