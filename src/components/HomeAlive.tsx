@@ -16,14 +16,29 @@ export default function HomeAlive() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const fine = window.matchMedia("(pointer: fine)").matches;
 
-    // Pointer spotlight (ink, not glow stack)
+    // Pointer spotlight — ink pad extends past the column so the wash doesn't clip
+    const inkPad = () => {
+      const raw = getComputedStyle(root).getPropertyValue("--ink-pad").trim();
+      const n = Number.parseFloat(raw);
+      if (!Number.isFinite(n)) return 128;
+      return raw.endsWith("rem") ? n * 16 : n;
+    };
     const onMove = (event: PointerEvent) => {
       if (!fine || reduce) return;
       const rect = root.getBoundingClientRect();
-      root.style.setProperty("--mx", `${event.clientX - rect.left}px`);
-      root.style.setProperty("--my", `${event.clientY - rect.top}px`);
+      const pad = inkPad();
+      if (
+        event.clientX < rect.left - pad ||
+        event.clientX > rect.right + pad ||
+        event.clientY < rect.top - pad ||
+        event.clientY > rect.bottom + pad
+      ) {
+        return;
+      }
+      root.style.setProperty("--mx", `${event.clientX - rect.left + pad}px`);
+      root.style.setProperty("--my", `${event.clientY - rect.top + pad}px`);
     };
-    root.addEventListener("pointermove", onMove, { passive: true });
+    document.addEventListener("pointermove", onMove, { passive: true });
 
     // Title scramble when the whole row is hovered / focused
     const cleanups: Array<() => void> = [];
@@ -150,7 +165,7 @@ export default function HomeAlive() {
     }
 
     return () => {
-      root.removeEventListener("pointermove", onMove);
+      document.removeEventListener("pointermove", onMove);
       cleanups.forEach((fn) => fn());
       delete root.dataset.alive;
       delete root.dataset.ready;
