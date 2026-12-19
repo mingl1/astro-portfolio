@@ -1,82 +1,18 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { fade } from "astro:transitions";
+import Hero from "../components/Hero.astro";
+import Section from "../components/Section.astro";
 ---
 
 <BaseLayout title="Me | Ming Lin" description="Odds and ends about Ming">
-  <main class="me" transition:animate={fade({ duration: "0.45s" })}>
-    <header class="intro">
-      <h1>Me</h1>
-      <p>Odds and ends. Updated Dec 2026.</p>
-    </header>
+  <main>
+    <Hero title="Me" tagline="Odds and ends. Updated December 2026." />
 
-    <section aria-labelledby="games-h">
-      <h2 id="games-h">Games</h2>
+    <Section title="Games">
       <ul>
-        <li>Hit Challenger in TFT (5s).</li>
-        <li>Peaked 800 LP in LoL Solo/Duo.</li>
+        <li>Hit Challenger in TFT.</li>
+        <li>Peaked 800 LP in League of Legends Solo/Duo.</li>
       </ul>
-    </section>
+    </Section>
   </main>
 </BaseLayout>
-
-<style>
-  .me {
-    width: min(40rem, calc(100% - 2.5rem));
-    margin: 0 auto;
-    padding: 3.5rem 0 5.5rem;
-    color: var(--gray-200);
-  }
-
-  .intro {
-    margin-bottom: 2.5rem;
-  }
-
-  .intro h1 {
-    margin: 0 0 0.5rem;
-    font-family: var(--font-body);
-    font-size: clamp(1.75rem, 4vw, 2.2rem);
-    font-weight: 700;
-    letter-spacing: -0.035em;
-    color: var(--gray-0);
-  }
-
-  .intro p {
-    margin: 0;
-    color: var(--gray-400);
-    font-size: 1.02rem;
-    line-height: 1.5;
-  }
-
-  section {
-    margin-bottom: 2.25rem;
-  }
-
-  h2 {
-    margin: 0 0 0.75rem;
-    font-family: var(--font-body);
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--gray-400);
-  }
-
-  ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
-    font-size: 1.05rem;
-    line-height: 1.5;
-    color: var(--gray-200);
-  }
-
-  @media (min-width: 720px) {
-    .me {
-      padding-top: 4.25rem;
-    }
-  }
-</style>

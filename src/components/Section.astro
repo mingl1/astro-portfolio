@@ -1,0 +1,45 @@
+---
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<section class="wrapper">
+  <h2>{title}</h2>
+  <div class="prose"><slot /></div>
+</section>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 1rem clamp(1.5rem, 4vw, 5rem);
+    padding-block: clamp(2rem, 4vw, 3.5rem);
+    background: linear-gradient(var(--line), var(--line)) top center / calc(100% - 2 * var(--side)) 1px no-repeat;
+  }
+
+  h2 {
+    font-size: var(--text-md);
+    font-weight: 550;
+    letter-spacing: -0.01em;
+    padding-top: 0.15em;
+  }
+
+  .prose :global(h3) {
+    margin-top: 0;
+  }
+
+  .prose :global(.details) {
+    margin-top: 0.25em;
+    color: var(--muted);
+    font-size: var(--text-base);
+  }
+
+  @media (max-width: 760px) {
+    section {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

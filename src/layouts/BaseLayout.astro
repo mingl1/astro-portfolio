@@ -1,8 +1,4 @@
 ---
-// Learn about using Astro layouts:
-// https://docs.astro.build/en/core-concepts/layouts/
-
-// Component Imports
 import MainHead from "../components/MainHead.astro";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
@@ -10,11 +6,11 @@ import Footer from "../components/Footer.astro";
 interface Props {
   title?: string | undefined;
   description?: string | undefined;
-  /** @deprecated Site is calm by default; kept for call-site compatibility. */
-  calm?: boolean;
+  /** The home page places the menu inside its opening. */
+  nav?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, nav = true } = Astro.props;
 ---
 
 <html lang="en">
@@ -22,36 +18,8 @@ const { title, description } = Astro.props;
     <MainHead title={title} description={description} />
   </head>
   <body>
-    <div class="stack backgrounds">
-      <Nav />
-      <slot />
-      <Footer />
-    </div>
-
-    <script>
-      // Add “loaded” class once the document has completely loaded.
-      addEventListener("load", () =>
-        document.documentElement.classList.add("loaded")
-      );
-    </script>
-
-    <style>
-      .backgrounds {
-        min-height: 100%;
-        isolation: isolate;
-        /* Grain only — no aurora / curve / footer washes */
-        background:
-          url("/assets/backgrounds/noise.png") top center/220px repeat,
-          var(--gray-999);
-        background-blend-mode: soft-light, normal;
-      }
-
-      @media (forced-colors: active) {
-        .backgrounds {
-          background: none;
-          background-blend-mode: none;
-        }
-      }
-    </style>
+    {nav && <Nav />}
+    <slot />
+    <Footer />
   </body>
 </html>
