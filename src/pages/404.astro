@@ -1,8 +1,12 @@
 ---
-import Hero from '../components/Hero.astro';
-import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from "../components/Hero.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<BaseLayout title="Not Found" description="404 Error — this page was not found">
-	<Hero title="Page Not Found" tagline="Not found" />
+<BaseLayout title="Not found | Ming Lin" description="This page was not found">
+  <main>
+    <Hero title="Nothing here" tagline="This page doesn't exist or has moved.">
+      <p><a class="ts-button" href="/">Go to the home page</a></p>
+    </Hero>
+  </main>
 </BaseLayout>

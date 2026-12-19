@@ -1,0 +1,35 @@
+---
+interface Props {
+  /** Show the signature instead of the name, for pages that already set the name large. */
+  mark?: boolean;
+}
+
+const { mark = false } = Astro.props;
+
+const links = [
+  { label: "Things", href: "/work/" },
+  { label: "About", href: "/about/" },
+  { label: "Me", href: "/now/" },
+];
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href || path.startsWith(href);
+---
+
+<a href="/" rel="home" aria-current={path === "/" ? "page" : undefined}>
+  {
+    mark ? (
+      <img src="/assets/sig.svg" alt="Ming Lin" width="56" height="45" style="display:block;height:1.6em;width:auto" />
+    ) : (
+      "Ming Lin"
+    )
+  }
+</a>
+{
+  links.map(({ label, href }) => (
+    <a href={href} aria-current={isCurrent(href) ? "page" : undefined}>
+      {label}
+    </a>
+  ))
+}
+<a href="mailto:minglin.me@gmail.com" data-ts-keep>Email</a>

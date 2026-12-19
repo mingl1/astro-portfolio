@@ -7,7 +7,7 @@ interface Activity {
 }
 const myDay = new Date().getDay();
 
-type Day = 1 | 2 | 3 | 4 | 5 | 6;
+type Day = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 const selectLastMonths = (contributions: Activity[], shownMonths: number) => {
   const currentYear = new Date().getFullYear();
   const currentMonth = new Date().getMonth();
@@ -27,84 +27,40 @@ const selectLastMonths = (contributions: Activity[], shownMonths: number) => {
   return contributions;
 };
 
+// From the jacket up to the wall in portrait.jpg.
+const theme: { dark: [string, string, string, string, string] } = {
+  dark: ["#2c2d31", "#4a4b50", "#7a7b7e", "#b7b7b2", "#e9e8e2"],
+};
+
 export default function MyCalender() {
   const isXLScreen = useMediaQuery({ query: "(min-width: 1644px)" });
   const isLargeScreen = useMediaQuery({ query: "(min-width: 1400px)" });
   const isMediumScreen = useMediaQuery({ query: "(min-width: 992px)" });
   const isSmallScreen = useMediaQuery({ query: "(min-width: 580px)" });
-  if (isXLScreen)
-    return (
-      <GitHubCalendar
-        username="mingl1"
-        blockRadius={20}
-        blockMargin={4}
-        hideColorLegend
-        blockSize={22}
-        style={{ maxWidth: "1404px" }}
-        hideMonthLabels
-        transformData={(e) => selectLastMonths(e, 12)}
-        hideTotalCount
-        weekStart={myDay == 6 ? 0 : ((myDay + 1) as Day)}
-      />
-    );
-  else if (isLargeScreen)
-    return (
-      <GitHubCalendar
-        username="mingl1"
-        blockRadius={20}
-        blockMargin={4}
-        hideColorLegend
-        blockSize={22}
-        style={{ maxWidth: "1204px" }}
-        transformData={(e) => selectLastMonths(e, 8)}
-        weekStart={myDay == 6 ? 0 : ((myDay + 1) as Day)}
-        hideMonthLabels
-        hideTotalCount
-      />
-    );
-  else if (isMediumScreen)
-    return (
-      <GitHubCalendar
-        username="mingl1"
-        blockRadius={20}
-        blockMargin={4}
-        hideColorLegend
-        blockSize={22}
-        transformData={(e) => selectLastMonths(e, 6)}
-        weekStart={myDay == 6 ? 0 : ((myDay + 1) as Day)}
-        hideMonthLabels
-        hideTotalCount
-      />
-    );
-  else if (isSmallScreen) {
-    return (
-      <GitHubCalendar
-        username="mingl1"
-        blockRadius={20}
-        blockMargin={4}
-        hideColorLegend
-        blockSize={22}
-        transformData={(e) => selectLastMonths(e, 4)}
-        // style={{ color: "white !important" }}
-        weekStart={myDay == 6 ? 0 : ((myDay + 1) as Day)}
-        hideMonthLabels
-        hideTotalCount
-      />
-    );
-  } else {
-    return (
-      <GitHubCalendar
-        username="mingl1"
-        blockRadius={20}
-        blockMargin={4}
-        hideColorLegend
-        blockSize={22}
-        transformData={(e) => selectLastMonths(e, 2)}
-        // style={{ color: "white !important" }}
-        weekStart={myDay == 6 ? 0 : ((myDay + 1) as Day)}
-        hideMonthLabels
-        hideTotalCount
-      />
-    );
-  }
+  const months = isXLScreen
+    ? 12
+    : isLargeScreen
+      ? 8
+      : isMediumScreen
+        ? 6
+        : isSmallScreen
+          ? 4
+          : 2;
+
+  return (
+    <GitHubCalendar
+      key={months}
+      username="mingl1"
+      colorScheme="dark"
+      theme={theme}
+      blockRadius={20}
+      blockMargin={4}
+      blockSize={22}
+      hideColorLegend
+      hideMonthLabels
+      hideTotalCount
+      transformData={(e) => selectLastMonths(e, months)}
+      weekStart={(myDay == 6 ? 0 : myDay + 1) as Day}
+    />
+  );
 }
