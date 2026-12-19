@@ -1,17 +1,17 @@
 @import "./instrument-sans.css";
 @import "./menu.css";
 
-/* Colors are sampled from portrait.jpg: the wall behind Ming and his jacket. */
+/* Dark ground, with type taken from the old paper color. */
 :root {
-	--wall: #dbdbd4;
-	--paper: #efeee9;
-	--ink: #141519;
-	--ink-soft: #3e4045;
-	--muted: #6a6b6e;
-	--line: #cfcec7;
-	--shadow: #121316;
-	--shadow-ink: #e9e8e2;
-	--shadow-muted: #9a9b9e;
+	--wall: #1c1d21;
+	--paper: #121316;
+	--ink: #eceae4;
+	--ink-soft: #c8c6bf;
+	--muted: #9a9892;
+	--line: #2e2f34;
+	--shadow: #0c0d0f;
+	--shadow-ink: #eceae4;
+	--shadow-muted: #9a9892;
 
 	--font: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 
@@ -30,7 +30,7 @@
 
 html {
 	background: var(--paper);
-	color-scheme: light;
+	color-scheme: dark;
 }
 
 html,

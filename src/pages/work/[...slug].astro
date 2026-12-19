@@ -94,9 +94,9 @@ const { Content } = await entry.render();
 
   .cover[src*="lol5"],
   .cover[src*="fm2"],
-  .cover[src*="syt"],
-  .cover[src*="pagemark"] {
-    mix-blend-mode: multiply;
+  .cover[src*="syt"] {
+    filter: invert(1);
+    mix-blend-mode: lighten;
   }
 
   .prose {

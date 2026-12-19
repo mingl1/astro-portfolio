@@ -19,7 +19,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
 <a href="/" rel="home" aria-current={path === "/" ? "page" : undefined}>
   {
     mark ? (
-      <img src="/assets/sig.svg" alt="Ming Lin" width="56" height="45" style="display:block;height:1.6em;width:auto" />
+      <img src="/assets/sig.svg" alt="Ming Lin" width="56" height="45" style="display:block;height:1.6em;width:auto;filter:invert(1)" />
     ) : (
       "Ming Lin"
     )
