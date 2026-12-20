@@ -1,0 +1,257 @@
+---
+const total = 15;
+---
+
+<section class="opening" data-reveal-home>
+  <nav class="menu" data-ts-menu aria-label="Main">
+    <slot />
+  </nav>
+  <p class="count" aria-live="polite">
+    <span data-count>0</span>/{total}
+  </p>
+  <div class="copy">
+    <h1>
+      Hi, I'm
+      <span class="reveal" data-reveal-wrap data-open="false">
+        <button type="button" data-reveal aria-expanded="false">Ming</button>
+        <span class="bit"> Lin. I still make tools and games for myself and friends.</span>
+      </span>
+    </h1>
+    <p>
+      I work at
+      <span class="reveal" data-reveal-wrap data-open="false">
+        <button type="button" data-reveal aria-expanded="false">Epic</button>
+        <span class="bit">, in Verona. The work is healthcare reporting, so managers can track staff productivity and contract performance. Since May 2025 I have also been in the
+          <span class="reveal" data-reveal-wrap data-open="false">
+            <button type="button" data-reveal aria-expanded="false">Lab</button>
+            <span class="bit"> at Stony Brook, building tools for microarray processing and spatial proteomics. The rebuilt pipeline finishes a batch in under an hour, down from 20+ hours</span></span>. I graduated from
+          <span class="reveal" data-reveal-wrap data-open="false">
+            <button type="button" data-reveal aria-expanded="false">Stony Brook</button>
+            <span class="bit"> with a B.S. in Computer Science and Applied Mathematics, Magna Cum Laude, in May 2026</span></span>.
+        </span>
+      </span>
+    </p>
+    <p>
+      I also build
+      <span class="reveal" data-reveal-wrap data-open="false">
+        <button type="button" data-reveal aria-expanded="false">Tools</button>
+        <span class="bit">.
+          <span class="reveal" data-reveal-wrap data-open="false">
+            <button type="button" data-reveal aria-expanded="false">FindMytt</button>
+            <span class="bit"> searches the TikToks you saved and forgot</span></span>.
+          <span class="reveal" data-reveal-wrap data-open="false">
+            <button type="button" data-reveal aria-expanded="false">YouTube Mix</button>
+            <span class="bit"> turns a Mix into a shareable playlist, and 2,000+ people use it</span></span>.
+          <span class="reveal" data-reveal-wrap data-open="false">
+            <button type="button" data-reveal aria-expanded="false">League of Lenses</button>
+            <span class="bit"> pans a vertical crop toward the fight</span></span>. I also send pull requests to
+          <span class="reveal" data-reveal-wrap data-open="false">
+            <button type="button" data-reveal aria-expanded="false">etcd</button>
+            <span class="bit">, the store behind Kubernetes</span>
+          </span>,
+          <span class="reveal" data-reveal-wrap data-open="false">
+            <button type="button" data-reveal aria-expanded="false">pear-desktop</button>
+            <span class="bit">, a YouTube Music desktop app</span>
+          </span>, and
+          <span class="reveal" data-reveal-wrap data-open="false">
+            <button type="button" data-reveal aria-expanded="false">Chiral</button>
+            <span class="bit">, a capstone with 70+ students</span></span>.
+        </span>
+      </span>
+    </p>
+    <p>
+      I also make
+      <span class="reveal" data-reveal-wrap data-open="false">
+        <button type="button" data-reveal aria-expanded="false">Games</button>
+        <span class="bit">.
+          <span class="reveal" data-reveal-wrap data-open="false">
+            <button type="button" data-reveal aria-expanded="false">loldle-bot</button>
+            <span class="bit"> is the Discord bot behind Loldle, a daily League champion game on 80+ servers with 1.6k+ players</span></span>.
+        </span>
+      </span>
+    </p>
+    <p>
+      I also play
+      <span class="reveal" data-reveal-wrap data-open="false">
+        <button type="button" data-reveal aria-expanded="false">League</button>
+        <span class="bit"> of Legends, where I peaked 800 LP in Solo/Duo. I also hit Challenger in TFT</span></span>.
+    </p>
+    <p>
+      You can find me on
+      <span class="reveal" data-reveal-wrap data-open="false">
+        <button type="button" data-reveal aria-expanded="false">GitHub</button>
+        <span class="bit">, as <a href="https://github.com/mingl1">mingl1</a>. I'm also on <a href="https://linkedin.com/in/mingl1">LinkedIn</a>, and you can email me at <a href="mailto:minglin.me@gmail.com">minglin.me@gmail.com</a>.</span>
+      </span>
+    </p>
+  </div>
+</section>
+
+<noscript>
+  <style>
+    .opening .bit {
+      filter: none !important;
+      opacity: 1 !important;
+    }
+    .opening .count {
+      display: none;
+    }
+  </style>
+</noscript>
+
+<script>
+  const home = document.querySelector("[data-reveal-home]");
+  if (home) {
+    const wraps = [...home.querySelectorAll("[data-reveal-wrap]")];
+    const count = home.querySelector("[data-count]");
+
+    const sync = () => {
+      let open = 0;
+      for (const wrap of wraps) {
+        const button = wrap.querySelector(":scope > [data-reveal]");
+        const bit = wrap.querySelector(":scope > .bit");
+        const isOpen = wrap.getAttribute("data-open") === "true";
+        button?.setAttribute("aria-expanded", String(isOpen));
+        if (bit instanceof HTMLElement) bit.inert = !isOpen;
+        if (isOpen) open += 1;
+      }
+      if (count) count.textContent = String(open);
+    };
+
+    home.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const button = target.closest("[data-reveal]");
+      if (!button || !home.contains(button)) return;
+      const wrap = button.closest("[data-reveal-wrap]");
+      if (!wrap) return;
+      const next = wrap.getAttribute("data-open") !== "true";
+      wrap.setAttribute("data-open", String(next));
+      if (!next) {
+        for (const child of wrap.querySelectorAll("[data-reveal-wrap]")) {
+          child.setAttribute("data-open", "false");
+        }
+      }
+      sync();
+    });
+
+    sync();
+  }
+</script>
+
+<style>
+  .opening {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    min-block-size: 100svh;
+    padding: clamp(1.1rem, 2.4vw, 2rem) var(--side) clamp(2.5rem, 6vw, 4.5rem);
+    background: var(--paper);
+  }
+
+  .menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem 1.35rem;
+    padding-inline-end: 4.5rem;
+    font-size: clamp(1rem, 0.8rem + 0.36vw, 1.325rem);
+    font-weight: 470;
+    line-height: 1.25;
+  }
+
+  .count {
+    position: absolute;
+    top: clamp(1.1rem, 2.4vw, 2rem);
+    right: var(--side);
+    color: var(--muted);
+    font-size: var(--text-sm);
+    letter-spacing: 0.02em;
+  }
+
+  .copy {
+    align-self: center;
+    max-inline-size: 54rem;
+    margin-inline: auto;
+    padding-block: 0.75rem 1.25rem;
+    text-align: center;
+    font-size: clamp(1.15rem, 0.92rem + 0.7vw, 1.52rem);
+    font-weight: 420;
+    line-height: 1.32;
+    letter-spacing: -0.02em;
+  }
+
+  .copy h1,
+  .copy p {
+    font: inherit;
+    letter-spacing: inherit;
+  }
+
+  .copy p + p,
+  .copy h1 + p {
+    margin-top: 0.55em;
+  }
+
+  .reveal {
+    display: inline;
+  }
+
+  .reveal button {
+    display: inline;
+    margin: 0;
+    padding: 0.02em 0.42em 0.06em;
+    border: 1px solid color-mix(in srgb, var(--ink) 72%, transparent);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    letter-spacing: 0.03em;
+    line-height: 1.15;
+    text-transform: uppercase;
+    cursor: pointer;
+    vertical-align: baseline;
+  }
+
+  .reveal button:hover,
+  .reveal button:focus-visible,
+  .reveal[data-open="true"] > button {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .bit {
+    filter: blur(0.72em);
+    opacity: 0.2;
+    user-select: none;
+  }
+
+  .reveal[data-open="true"] > .bit {
+    filter: none;
+    opacity: 1;
+    user-select: text;
+  }
+
+  .bit a {
+    color: inherit;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .bit {
+      transition: filter 420ms var(--ease), opacity 420ms var(--ease);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .opening {
+      min-block-size: auto;
+    }
+
+    .menu {
+      padding-inline-end: 3.5rem;
+    }
+
+    .copy {
+      font-size: clamp(1.15rem, 4.4vw, 1.4rem);
+      padding-block: 2rem 1.5rem;
+    }
+  }
+</style>

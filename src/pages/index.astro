@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import HomeReveal from "../components/HomeReveal.astro";
 import NavLinks from "../components/NavLinks.astro";
 import VideoCompare from "../components/VideoCompare.astro";
 import MyCalendar from "../components/MyCalendar";
@@ -46,28 +47,9 @@ const stack = [
 
 <BaseLayout nav={false}>
   <main>
-    <section class="opening">
-      <nav class="menu" data-ts-menu aria-label="Main">
-        <NavLinks mark />
-      </nav>
-      <h1 class="title">Ming Lin</h1>
-      <p class="context">
-        Software engineer at Epic. I still make tools and games for myself and
-        friends.
-      </p>
-      <div class="work">
-        <img
-          src="/assets/web/portrait-cutout.webp"
-          alt="Ming Lin"
-          width="768"
-          height="1024"
-          fetchpriority="high"
-        />
-      </div>
-      <div class="action">
-        <a class="ts-button" href="#work">See the projects</a>
-      </div>
-    </section>
+    <HomeReveal>
+      <NavLinks mark />
+    </HomeReveal>
 
     <div class="flow">
       <section class="selection" id="work" aria-labelledby="work-heading">
@@ -232,108 +214,6 @@ const stack = [
 </BaseLayout>
 
 <style>
-  /* Opening: portrait bleeds off the left edge; the copy sits on the wall color. */
-  .opening {
-    --space: clamp(1.25rem, 3.8vw, 6rem);
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    grid-template-rows: 1fr auto auto 1fr;
-    grid-template-areas:
-      "work menu"
-      "work title"
-      "work context"
-      "work action";
-    column-gap: var(--space);
-    row-gap: clamp(0.85rem, 1.65vw, 2rem);
-    align-items: center;
-    min-block-size: min(96svh, 78vw);
-    padding-inline-end: var(--space);
-    background: var(--paper);
-  }
-
-  .opening > * {
-    min-inline-size: 0;
-  }
-
-  .opening .menu {
-    grid-area: menu;
-    align-self: start;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.55rem 1.35rem;
-    padding-top: var(--space);
-    font-size: clamp(1rem, 0.8rem + 0.36vw, 1.325rem);
-    font-weight: 470;
-    line-height: 1.25;
-  }
-
-  .opening .menu > :global([rel~="home"]) {
-    margin-inline-end: auto;
-  }
-
-  .title {
-    grid-area: title;
-    font-size: clamp(3rem, 8.4vw, 10rem);
-    font-weight: 400;
-    letter-spacing: -0.025em;
-    line-height: 0.92;
-  }
-
-  .opening .context {
-    grid-area: context;
-    max-inline-size: 30ch;
-    font-size: clamp(1.125rem, 1.56vw, 1.75rem);
-    line-height: 1.35;
-    color: var(--ink-soft);
-  }
-
-  .opening .work {
-    grid-area: work;
-    align-self: stretch;
-    position: relative;
-    min-block-size: 15rem;
-  }
-
-  .opening .work img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 12%;
-  }
-
-  .opening .action {
-    grid-area: action;
-    align-self: start;
-    padding-bottom: var(--space);
-  }
-
-  @media (max-width: 760px) {
-    .opening {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: auto auto auto auto auto;
-      grid-template-areas: "menu" "work" "title" "context" "action";
-      min-block-size: auto;
-      padding: 0 var(--space) var(--space);
-    }
-    .opening .menu {
-      padding-top: 1rem;
-      padding-bottom: 0.5rem;
-      justify-content: space-between;
-    }
-    .opening .work {
-      margin-inline: calc(-1 * var(--space)) 0;
-      margin-inline-end: 18vw;
-      min-block-size: min(68svh, 120vw);
-    }
-    .title {
-      font-size: clamp(3rem, 17vw, 6rem);
-      margin-top: 1rem;
-    }
-  }
-
   /* Sections after the opening share a six-column grid. */
   .flow > section {
     display: grid;
