@@ -18,18 +18,21 @@ const total = 15;
       </span>
     </h1>
     <p>
-      I work at
+      I currently work at
       <span class="reveal" data-reveal-wrap data-open="false">
         <button type="button" data-reveal aria-expanded="false">Epic</button>
-        <span class="bit">, in Verona. The work is healthcare reporting, so managers can track staff productivity and contract performance. Since May 2025 I have also been in the
-          <span class="reveal" data-reveal-wrap data-open="false">
-            <button type="button" data-reveal aria-expanded="false">Lab</button>
-            <span class="bit"> at Stony Brook, building tools for microarray processing and spatial proteomics. The rebuilt pipeline finishes a batch in under an hour, down from 20+ hours</span></span>. I graduated from
+        <span class="bit">, in Verona. The work is healthcare reporting, so managers can track staff productivity and contract performance. I graduated from
           <span class="reveal" data-reveal-wrap data-open="false">
             <button type="button" data-reveal aria-expanded="false">Stony Brook</button>
             <span class="bit"> with a B.S. in Computer Science and Applied Mathematics, Magna Cum Laude, in May 2026</span></span>.
         </span>
       </span>
+    </p>
+    <p>
+      Since May 2025, I have also been in the
+      <span class="reveal" data-reveal-wrap data-open="false">
+        <button type="button" data-reveal aria-expanded="false">Lab</button>
+        <span class="bit"> at Stony Brook, building tools for microarray processing and spatial proteomics. The rebuilt pipeline finishes a batch in under an hour, down from 20+ hours</span></span>.
     </p>
     <p>
       I also build
@@ -209,6 +212,7 @@ const total = 15;
     text-transform: uppercase;
     cursor: pointer;
     vertical-align: baseline;
+    transition: background-color 780ms cubic-bezier(0.45, 0, 0.25, 1), color 780ms cubic-bezier(0.45, 0, 0.25, 1), border-color 780ms cubic-bezier(0.45, 0, 0.25, 1);
   }
 
   .reveal button:hover,
@@ -236,7 +240,15 @@ const total = 15;
 
   @media (prefers-reduced-motion: no-preference) {
     .bit {
-      transition: filter 420ms var(--ease), opacity 420ms var(--ease);
+      transition:
+        filter 780ms cubic-bezier(0.45, 0, 0.25, 1),
+        opacity 780ms cubic-bezier(0.45, 0, 0.25, 1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal button {
+      transition: none;
     }
   }
 
