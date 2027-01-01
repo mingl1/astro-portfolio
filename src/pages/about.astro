@@ -6,7 +6,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   <main class="editorial-page">
     <h1 class="editorial-title">About</h1>
     <p class="editorial-intro">
-      A short background on where I’ve been and what I’m building.
+      Where I’ve been and what I’m building.
     </p>
 
     <figure class="portrait-wrap">
@@ -21,11 +21,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
     <div class="prose">
       <p>
-        I’m Ming Lin — a software engineer at <strong>Epic Systems</strong> in
+        I’m Ming Lin, a software engineer at <strong>Epic Systems</strong> in
         Verona, WI. I graduated from <strong>Stony Brook University</strong> with a
         B.S. in <strong>Computer Science</strong> and{" "}
         <strong>Applied Mathematics</strong> (Magna Cum Laude, May 2026). I like
-        work that sits at the intersection of systems, data, and ML — especially
+        work that sits at the intersection of systems, data, and ML, especially
         when it turns messy pipelines into something people actually use.
       </p>
       <p>
@@ -38,15 +38,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
       <hr />
 
-      <h2>Experience</h2>
+      <h2>Work</h2>
 
-      <h3>Software Engineer @ Epic Systems</h3>
-      <p class="meta">July 2026 — Present · Verona, WI</p>
+      <h3>Software Engineer, Epic Systems</h3>
+      <p class="meta">July 2026 – present · Verona, WI</p>
       <ul>
         <li>
           Improving healthcare reporting so managers can track staff productivity
-          and value-based contract performance — surfacing ROI on staff investment
-          and feature adoption.
+          and value-based contract performance.
         </li>
         <li>
           Presented a development roadmap to executives to align on milestones,
@@ -58,20 +57,21 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         </li>
       </ul>
 
-      <h3>Researcher — Multiplex Biotechnology Laboratory</h3>
-      <p class="meta">May 2025 — Current · Stony Brook, NY</p>
+      <h3>Researcher, Software Development · Multiplex Biotechnology Laboratory</h3>
+      <p class="meta">May 2025 – present · Stony Brook, NY</p>
       <ul>
         <li>
-          Rebuilt the lab’s data processing pipeline (OpenCV, scikit-learn) to
-          optimize batch analysis from 20+ hours to under 1 hour (~95% faster).
+          Rebuilt the lab’s data processing pipeline with OpenCV and scikit-learn,
+          cutting batch analysis from 20+ hours to under 1 hour (~95% faster).
         </li>
         <li>
-          Finetuned ML-based segmentation on synthetic data, reducing error rates
-          from ~20% to under 1%.
+          Finetuned ML-based segmentation with synthetic data, reducing error
+          rates from ~20% to under 1%.
         </li>
         <li>
           Replaced TensorFlow inference with OpenVINO for lighter, faster CPU
-          inference; shipped UI iterations directly with researchers.
+          inference, and met regularly with researchers to ship UI iterations
+          that drove adoption.
         </li>
       </ul>
 
@@ -80,28 +80,42 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <h2>Education</h2>
       <p>
         <strong>Stony Brook University</strong> — B.S. in Computer Science and
-        Applied Mathematics, Magna Cum Laude (May 2026, Stony Brook, NY).
+        Applied Mathematics, Magna Cum Laude (May 2026 · Stony Brook, NY).
       </p>
       <p>
         Coursework: Cloud Computing, Graduate Computer Vision, Operating Systems,
-        Data Visualization. Programs: Google Code2Career (Google SRE mentor) and
-        AWS AI Programming Nanodegrees (top 1% of learners).
+        Data Visualization.
+      </p>
+      <p>
+        Programs: Google Code2Career (Google SRE mentor); AWS AI Programming
+        Nanodegrees (top 1% of learners).
       </p>
 
       <hr />
 
-      <h2>Stack</h2>
+      <h2>Skills</h2>
       <p>
         <strong>Languages:</strong> Python, TypeScript, JavaScript, SQL, Rust, C,
         Go, Bash.
       </p>
       <p>
-        <strong>Web &amp; Data:</strong> React, Next.js, FastAPI, Flask,
+        <strong>Frontend and backend:</strong> React, Next.js, FastAPI, Flask,
         PostgreSQL, MongoDB, Redis, REST APIs.
       </p>
       <p>
-        <strong>Infra &amp; ML:</strong> AWS (Lambda, S3, SQS), GCP (Vertex AI),
-        Docker, Ansible, OpenTelemetry, Honeycomb, OpenCV, scikit-learn.
+        <strong>Cloud, infra and AI:</strong> AWS, GCP Vertex AI, Docker,
+        Ansible, OpenTelemetry, Honeycomb, OpenCV, scikit-learn.
+      </p>
+
+      <hr />
+
+      <h2>Currently</h2>
+      <p>
+        Building reporting products at <strong>Epic</strong>, staying close to
+        the Multiplex lab’s spatial proteomics tooling, and keeping a hand in{" "}
+        <a class="editorial-link" href="https://github.com/etcd-io/etcd/pulls?q=is%3Apr+author%3Amingl1" target="_blank" rel="noopener noreferrer">etcd</a>,{" "}
+        <a class="editorial-link" href="https://github.com/chiral-network/chiral-network/pulls?q=is%3Apr+author%3Atotoro-ming-lin" target="_blank" rel="noopener noreferrer">chiral-network</a>,
+        and small side tools.
       </p>
     </div>
   </main>
@@ -144,6 +158,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     font-family: var(--font-serif);
     font-size: 1.08em;
     font-style: italic;
+    color: var(--text);
+  }
+
+  .prose a {
     color: var(--text);
   }
 

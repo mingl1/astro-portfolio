@@ -9,29 +9,36 @@ const projects = (await getCollection("work")).sort(
 /** Live product links until a write-up exists. */
 const liveOnly = new Set(["syt", "nested/find-mytt"]);
 
+const displayNames: Record<string, string> = {
+  loldle: "Loldle",
+  lol: "League of Lenses",
+  syt: "YouTube Mix Converter",
+  "nested/find-mytt": "FindMytt",
+};
+
 const blurbs: Record<string, string> = {
-  loldle: "Daily League of Legends guessing game on Discord",
-  lol: "Convert landscape LoL clips into vertical shorts",
-  syt: "Turn YouTube Mixes into permanent, shareable playlists",
-  "nested/find-mytt": "Semantic search for the TikToks you saved",
+  loldle: "Daily League champion guessing in Discord · 80+ servers, 1.6k+ players",
+  lol: "Turn landscape gameplay into vertical Shorts",
+  syt: "Turn a YouTube Mix into a shareable playlist · 2,000+ users",
+  "nested/find-mytt": "Search the TikToks you saved and forgot",
 };
 
 const oss = [
   {
     title: "etcd ↗",
-    sub: "Kubernetes distributed key-value store PRs",
+    sub: "The key-value store behind Kubernetes",
     href: "https://github.com/etcd-io/etcd/pulls?q=is%3Apr+author%3Amingl1",
     meta: "CNCF",
   },
   {
     title: "pear-desktop ↗",
-    sub: "Contributions to the 29k+★ desktop app",
+    sub: "YouTube Music desktop app · 29k+★",
     href: "https://github.com/pear-devs/pear-desktop/pulls?q=is%3Apr+author%3Amingl1",
     meta: "OSS",
   },
   {
     title: "chiral-network ↗",
-    sub: "70+ student distributed systems capstone",
+    sub: "Capstone project with 70+ students",
     href: "https://github.com/chiral-network/chiral-network/pulls?q=is%3Apr+author%3Atotoro-ming-lin",
     meta: "Capstone",
   },
@@ -56,13 +63,14 @@ const formatYear = (d: Date) =>
   <main class="editorial-page">
     <h1 class="editorial-title">Things</h1>
     <p class="editorial-intro">
-      Tools, write-ups, and side projects built for myself and friends.
+      Tools, write-ups, and a Discord game.
     </p>
 
     <ul class="editorial-list">
       {
         projects.map((project) => {
           const slug = project.slug;
+          const title = displayNames[slug] || project.data.title;
           const blurb =
             blurbs[slug] ||
             project.data.description?.split("\n")[0]?.trim() ||
@@ -81,7 +89,7 @@ const formatYear = (d: Date) =>
               >
                 <span class="editorial-row-main">
                   <span class="editorial-row-title">
-                    {project.data.title}{external ? " ↗" : ""}
+                    {title}{external ? " ↗" : ""}
                   </span>
                   <span class="editorial-row-sub">{blurb}</span>
                 </span>
@@ -95,7 +103,7 @@ const formatYear = (d: Date) =>
 
     <hr class="section-rule" />
 
-    <h2 class="section-label">Open Source</h2>
+    <h2 class="section-label">I also send pull requests upstream</h2>
     <ul class="editorial-list">
       {
         oss.map((item) => (
