@@ -1,56 +1,58 @@
 ---
-// Learn about using Astro layouts:
-// https://docs.astro.build/en/core-concepts/layouts/
-
-// Component Imports
 import MainHead from "../components/MainHead.astro";
 import Nav from "../components/Nav.astro";
-import Footer from "../components/Footer.astro";
 
 interface Props {
   title?: string | undefined;
   description?: string | undefined;
-  /** @deprecated Site is calm by default; kept for call-site compatibility. */
+  /** @deprecated Kept for call-site compatibility. */
   calm?: boolean;
+  /** Hide fixed top navigation (used on long-form write-ups like ped.ro). */
+  hideNav?: boolean;
+  /** Delay nav entrance on the homepage so prose leads first. */
+  delayNav?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, hideNav = false, delayNav = false } = Astro.props;
 ---
 
-<html lang="en">
+<html lang="en" class="dark theme-dark" style="color-scheme: dark;">
   <head>
     <MainHead title={title} description={description} />
   </head>
   <body>
-    <div class="stack backgrounds">
-      <Nav />
+    <svg id="texture" aria-hidden="true" width="100%" height="100%">
+      <filter id="pedro-grain">
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency="0.8"
+          numOctaves="4"
+          stitchTiles="stitch"
+        />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#pedro-grain)" />
+    </svg>
+
+    <div class="site-shell">
+      {!hideNav && <Nav delay={delayNav} />}
       <slot />
-      <Footer />
     </div>
 
     <script>
-      // Add “loaded” class once the document has completely loaded.
       addEventListener("load", () =>
         document.documentElement.classList.add("loaded")
       );
+      document.addEventListener("astro:after-swap", () => {
+        document.documentElement.classList.add("dark", "theme-dark");
+      });
     </script>
 
     <style>
-      .backgrounds {
-        min-height: 100%;
-        isolation: isolate;
-        /* Grain only — no aurora / curve / footer washes */
-        background:
-          url("/assets/backgrounds/noise.png") top center/220px repeat,
-          var(--gray-999);
-        background-blend-mode: soft-light, normal;
-      }
-
-      @media (forced-colors: active) {
-        .backgrounds {
-          background: none;
-          background-blend-mode: none;
-        }
+      .site-shell {
+        min-height: 100vh;
+        position: relative;
+        background-color: var(--bg);
       }
     </style>
   </body>

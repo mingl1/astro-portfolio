@@ -1,82 +1,86 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { fade } from "astro:transitions";
 ---
 
-<BaseLayout title="Me | Ming Lin" description="Odds and ends about Ming">
-  <main class="me" transition:animate={fade({ duration: "0.45s" })}>
-    <header class="intro">
-      <h1>Me</h1>
-      <p>Odds and ends. Updated Dec 2026.</p>
-    </header>
+<BaseLayout title="Me | Ming Lin" description="Odds and ends about Ming Lin.">
+  <main class="editorial-page">
+    <h1 class="editorial-title">Me</h1>
+    <p class="editorial-intro">
+      Odds and ends. Updated Dec 2026.
+    </p>
 
-    <section aria-labelledby="games-h">
-      <h2 id="games-h">Games</h2>
+    <div class="prose">
+      <h2>Games</h2>
       <ul>
         <li>Hit Challenger in TFT (5s).</li>
         <li>Peaked 800 LP in LoL Solo/Duo.</li>
       </ul>
-    </section>
+
+      <hr />
+
+      <h2>Elsewhere</h2>
+      <ul>
+        <li>
+          <a class="editorial-link" href="https://github.com/mingl1" target="_blank" rel="noopener noreferrer">GitHub</a>{" "}
+          — open source PRs and side projects.
+        </li>
+        <li>
+          <a class="editorial-link" href="https://linkedin.com/in/mingl1" target="_blank" rel="noopener noreferrer">LinkedIn</a>{" "}
+          — work history and research.
+        </li>
+      </ul>
+    </div>
   </main>
 </BaseLayout>
 
 <style>
-  .me {
-    width: min(40rem, calc(100% - 2.5rem));
-    margin: 0 auto;
-    padding: 3.5rem 0 5.5rem;
-    color: var(--gray-200);
+  .prose {
+    color: var(--text-muted);
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    line-height: 1.625rem;
+    letter-spacing: -0.0025em;
   }
 
-  .intro {
-    margin-bottom: 2.5rem;
+  .prose h2 {
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    line-height: 2.25rem;
+    letter-spacing: -0.0075em;
+    font-weight: 400;
+    color: var(--text);
+    margin: 0 0 1.25rem;
   }
 
-  .intro h1 {
-    margin: 0 0 0.5rem;
-    font-family: var(--font-body);
-    font-size: clamp(1.75rem, 4vw, 2.2rem);
-    font-weight: 700;
-    letter-spacing: -0.035em;
-    color: var(--gray-0);
-  }
-
-  .intro p {
-    margin: 0;
-    color: var(--gray-400);
-    font-size: 1.02rem;
-    line-height: 1.5;
-  }
-
-  section {
-    margin-bottom: 2.25rem;
-  }
-
-  h2 {
-    margin: 0 0 0.75rem;
-    font-family: var(--font-body);
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--gray-400);
-  }
-
-  ul {
+  .prose ul {
     list-style: none;
-    margin: 0;
-    padding: 0;
+    margin: 0 0 1.5rem;
+    padding-left: 2rem;
     display: flex;
     flex-direction: column;
-    gap: 0.55rem;
-    font-size: 1.05rem;
-    line-height: 1.5;
-    color: var(--gray-200);
+    gap: 0.65rem;
   }
 
-  @media (min-width: 720px) {
-    .me {
-      padding-top: 4.25rem;
-    }
+  .prose li {
+    position: relative;
+  }
+
+  .prose li::before {
+    content: "—";
+    position: absolute;
+    left: -2rem;
+    color: var(--accent);
+  }
+
+  .prose a {
+    color: var(--text);
+  }
+
+  .prose hr {
+    width: 64px;
+    height: 1px;
+    border: 0;
+    background-color: var(--accent);
+    margin: 4rem auto;
   }
 </style>
