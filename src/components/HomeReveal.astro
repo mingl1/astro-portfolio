@@ -1,0 +1,479 @@
+---
+const total = 15;
+---
+
+<section class="opening" data-reveal-home>
+  <nav class="menu" data-ts-menu aria-label="Main">
+    <slot />
+  </nav>
+  <p class="count" data-counter aria-live="polite">
+    <span data-count>0</span>/{total}
+  </p>
+  <div class="copy">
+    <h1 style="--delay: 0">
+      Hi, I'm
+      <span class="reveal" data-reveal-wrap data-open="false">
+        <button type="button" data-reveal aria-expanded="false"><span class="label">Ming</span></button><span class="bit"> Lin. I still make tools and games for myself and friends.</span>
+      </span>
+    </h1>
+    <p style="--delay: 1">
+      I currently work at
+      <span class="reveal" data-reveal-wrap data-open="false">
+        <button type="button" data-reveal aria-expanded="false"><span class="label">Epic</span></button><span class="bit">, in Verona. The work is healthcare reporting, so managers can track staff productivity and contract performance. I graduated from
+          <span class="reveal" data-reveal-wrap data-open="false">
+            <button type="button" data-reveal aria-expanded="false"><span class="label">Stony Brook</span></button><span class="bit"> with a B.S. in Computer Science and Applied Mathematics, Magna Cum Laude, in May 2026.</span>
+          </span>
+        </span>
+      </span>
+    </p>
+    <p style="--delay: 2">
+      Since May 2025, I have also been in the
+      <span class="reveal" data-reveal-wrap data-open="false">
+        <button type="button" data-reveal aria-expanded="false"><span class="label">Lab</span></button><span class="bit"> at Stony Brook, building tools for microarray processing and spatial proteomics. The rebuilt pipeline finishes a batch in under an hour, down from 20+ hours.</span>
+      </span>
+    </p>
+    <p style="--delay: 3">
+      I also build
+      <span class="reveal" data-reveal-wrap data-open="false">
+        <button type="button" data-reveal aria-expanded="false"><span class="label">Tools</span></button><span class="bit">.
+          <span class="reveal" data-reveal-wrap data-open="false">
+            <button type="button" data-reveal aria-expanded="false"><span class="label">FindMytt</span></button><span class="bit"> searches the TikToks you saved and forgot.</span>
+          </span>
+          <span class="reveal" data-reveal-wrap data-open="false">
+            <button type="button" data-reveal aria-expanded="false"><span class="label">YouTube Mix</span></button><span class="bit"> turns a Mix into a shareable playlist, and 2,000+ people use it.</span>
+          </span>
+          <span class="reveal" data-reveal-wrap data-open="false">
+            <button type="button" data-reveal aria-expanded="false"><span class="label">League of Lenses</span></button><span class="bit"> pans a vertical crop toward the fight.</span>
+          </span>
+          I also send pull requests to
+          <span class="reveal" data-reveal-wrap data-open="false">
+            <button type="button" data-reveal aria-expanded="false"><span class="label">etcd</span></button><span class="bit">, the store behind Kubernetes,</span>
+          </span>
+          <span class="reveal" data-reveal-wrap data-open="false">
+            <button type="button" data-reveal aria-expanded="false"><span class="label">pear-desktop</span></button><span class="bit">, a YouTube Music desktop app,</span>
+          </span>
+          and
+          <span class="reveal" data-reveal-wrap data-open="false">
+            <button type="button" data-reveal aria-expanded="false"><span class="label">Chiral</span></button><span class="bit">, a capstone with 70+ students.</span>
+          </span>
+        </span>
+      </span>
+    </p>
+    <p style="--delay: 4">
+      I also make
+      <span class="reveal" data-reveal-wrap data-open="false">
+        <button type="button" data-reveal aria-expanded="false"><span class="label">Games</span></button><span class="bit">.
+          <span class="reveal" data-reveal-wrap data-open="false">
+            <button type="button" data-reveal aria-expanded="false"><span class="label">loldle-bot</span></button><span class="bit"> is the Discord bot behind Loldle, a daily League champion game on 80+ servers with 1.6k+ players.</span>
+          </span>
+        </span>
+      </span>
+    </p>
+    <p style="--delay: 5">
+      I also play
+      <span class="reveal" data-reveal-wrap data-open="false">
+        <button type="button" data-reveal aria-expanded="false"><span class="label">League</span></button><span class="bit"> of Legends, where I peaked 800 LP in Solo/Duo. I also hit Challenger in TFT.</span>
+      </span>
+    </p>
+    <p style="--delay: 6">
+      You can find me on
+      <span class="reveal" data-reveal-wrap data-open="false">
+        <button type="button" data-reveal aria-expanded="false"><span class="label">GitHub</span></button><span class="bit">, as <a href="https://github.com/mingl1">mingl1</a>. I'm also on <a href="https://linkedin.com/in/mingl1">LinkedIn</a>, and you can email me at <a href="mailto:minglin.me@gmail.com">minglin.me@gmail.com</a>.</span>
+      </span>
+    </p>
+  </div>
+</section>
+
+<noscript>
+  <style>
+    .opening .bit,
+    .opening .bit a {
+      filter: none !important;
+      opacity: 1 !important;
+      pointer-events: auto !important;
+      user-select: text !important;
+      color: var(--ink) !important;
+    }
+    .opening .count {
+      display: none;
+    }
+  </style>
+</noscript>
+
+<script>
+  const home = document.querySelector("[data-reveal-home]");
+  if (home) {
+    const wraps = [...home.querySelectorAll("[data-reveal-wrap]")];
+    const count = home.querySelector("[data-count]");
+    const counter = home.querySelector("[data-counter]");
+
+    const sync = () => {
+      let open = 0;
+      for (const wrap of wraps) {
+        const button = wrap.querySelector(":scope > [data-reveal]");
+        const bit = wrap.querySelector(":scope > .bit");
+        const isOpen = wrap.getAttribute("data-open") === "true";
+        button?.setAttribute("aria-expanded", String(isOpen));
+        if (bit instanceof HTMLElement) bit.inert = !isOpen;
+        if (isOpen) open += 1;
+      }
+      if (count) count.textContent = String(open);
+    };
+
+    const clearAnimatingTimers = new WeakMap<HTMLElement, number>();
+    const markAnimating = (bit: Element | null, durationMs: number) => {
+      if (!(bit instanceof HTMLElement)) return;
+      const existing = clearAnimatingTimers.get(bit);
+      if (existing) window.clearTimeout(existing);
+      bit.setAttribute("data-animating", "true");
+      const timer = window.setTimeout(() => {
+        bit.removeAttribute("data-animating");
+        clearAnimatingTimers.delete(bit);
+      }, durationMs + 60);
+      clearAnimatingTimers.set(bit, timer);
+    };
+
+    home.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const button = target.closest("[data-reveal]");
+      if (!button || !home.contains(button)) return;
+      const wrap = button.closest("[data-reveal-wrap]");
+      if (!wrap) return;
+      const next = wrap.getAttribute("data-open") !== "true";
+      const bit = wrap.querySelector(":scope > .bit");
+      markAnimating(bit, next ? 700 : 320);
+      wrap.setAttribute("data-open", String(next));
+      if (!next) {
+        for (const child of wrap.querySelectorAll("[data-reveal-wrap]")) {
+          if (child.getAttribute("data-open") === "true") {
+            markAnimating(child.querySelector(":scope > .bit"), 320);
+          }
+          child.setAttribute("data-open", "false");
+        }
+      }
+      sync();
+    });
+
+    const setHighlight = (active: boolean) => {
+      for (const wrap of wraps) {
+        const isOpen = wrap.getAttribute("data-open") === "true";
+        if (active && isOpen) {
+          wrap.setAttribute("data-highlighted", "true");
+        } else {
+          wrap.removeAttribute("data-highlighted");
+        }
+      }
+    };
+
+    if (counter instanceof HTMLElement) {
+      counter.addEventListener("pointerenter", () => setHighlight(true));
+      counter.addEventListener("pointerleave", () => setHighlight(false));
+    }
+
+    const setFillOrigin = (button: HTMLElement, event: PointerEvent) => {
+      const rect = button.getBoundingClientRect();
+      const size = Math.ceil(Math.hypot(rect.width, rect.height) * 2.15);
+      button.style.setProperty("--fill-x", `${event.clientX - rect.left}px`);
+      button.style.setProperty("--fill-y", `${event.clientY - rect.top}px`);
+      button.style.setProperty("--fill-size", `${size}px`);
+    };
+
+    const trackFill = (event: PointerEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const button = target.closest("[data-reveal]");
+      if (!(button instanceof HTMLElement) || !home.contains(button)) return;
+      if (event.relatedTarget instanceof Node && button.contains(event.relatedTarget)) return;
+      setFillOrigin(button, event);
+    };
+
+    home.addEventListener("pointerover", trackFill as EventListener);
+    home.addEventListener("focusin", (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const button = target.closest("[data-reveal]");
+      if (!(button instanceof HTMLElement) || !home.contains(button)) return;
+      const rect = button.getBoundingClientRect();
+      const size = Math.ceil(Math.hypot(rect.width, rect.height) * 2.15);
+      button.style.setProperty("--fill-size", `${size}px`);
+    });
+
+    sync();
+  }
+</script>
+
+<style>
+  .opening {
+    --accent: #5c7650;
+    --accent-text: #7b9a6d;
+    --accent-fg: #f4f6f1;
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    min-block-size: 100svh;
+    padding: clamp(1.1rem, 2.4vw, 2rem) var(--side) clamp(2.5rem, 6vw, 4.5rem);
+    background: var(--paper);
+  }
+
+  .menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem 1.35rem;
+    padding-inline-end: 4.5rem;
+    font-size: clamp(1rem, 0.8rem + 0.36vw, 1.325rem);
+    font-weight: 470;
+    line-height: 1.25;
+  }
+
+  .count {
+    position: absolute;
+    top: clamp(1.1rem, 2.4vw, 2rem);
+    right: var(--side);
+    color: var(--muted);
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+    cursor: default;
+    user-select: none;
+  }
+
+  .copy {
+    align-self: center;
+    max-inline-size: 54rem;
+    margin-inline: auto;
+    padding-block: 0.75rem 1.25rem;
+    text-align: center;
+    font-size: clamp(1.15rem, 0.92rem + 0.7vw, 1.52rem);
+    font-weight: 420;
+    line-height: 1.42;
+    letter-spacing: -0.02em;
+  }
+
+  .copy h1,
+  .copy p {
+    font: inherit;
+    letter-spacing: inherit;
+  }
+
+  .copy p + p,
+  .copy h1 + p {
+    margin-top: 0.55em;
+  }
+
+  .reveal {
+    display: inline;
+  }
+
+  .reveal button {
+    position: relative;
+    display: inline-block;
+    isolation: isolate;
+    overflow: hidden;
+    margin: 0;
+    padding: 0.14em 0.46em 0.12em;
+    border: 1px solid color-mix(in srgb, var(--ink) 76%, transparent);
+    border-radius: 9999px;
+    background: transparent;
+    color: var(--ink);
+    font-family: inherit;
+    font-weight: inherit;
+    font-size: 0.8em;
+    letter-spacing: 0.03em;
+    line-height: 1.05;
+    text-transform: uppercase;
+    cursor: help;
+    vertical-align: 0.06em;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .reveal[data-open="true"] > button {
+    cursor: pointer;
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .reveal button::before {
+    content: "";
+    position: absolute;
+    left: var(--fill-x, 50%);
+    top: var(--fill-y, 50%);
+    z-index: 0;
+    width: var(--fill-size, 8em);
+    height: var(--fill-size, 8em);
+    border-radius: 50%;
+    background: var(--accent);
+    transform: translate(-50%, -50%) scale(0);
+    pointer-events: none;
+  }
+
+  .reveal button .label {
+    position: relative;
+    z-index: 1;
+  }
+
+  .reveal[data-open="true"] > button::before {
+    background: var(--ink);
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .reveal button:focus-visible {
+    border-color: var(--accent);
+    color: var(--accent-fg);
+    outline-color: var(--accent-text);
+  }
+
+  .reveal button:focus-visible::before {
+    background: var(--accent);
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .reveal[data-open="true"] > button:focus-visible,
+  .reveal[data-highlighted="true"] > button {
+    border-color: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  .reveal[data-open="true"] > button:focus-visible::before,
+  .reveal[data-highlighted="true"] > button::before {
+    background: var(--accent);
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .reveal[data-open="true"] > button:focus-visible + .bit .reveal[data-open="true"] > button,
+  .reveal[data-highlighted="true"] > .bit .reveal[data-open="true"] > button {
+    border-color: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  .reveal[data-open="true"] > button:focus-visible + .bit .reveal[data-open="true"] > button::before,
+  .reveal[data-highlighted="true"] > .bit .reveal[data-open="true"] > button::before {
+    background: var(--accent);
+  }
+
+  @media (hover: hover) {
+    .reveal button:hover {
+      border-color: var(--accent);
+      color: var(--accent-fg);
+    }
+
+    .reveal button:hover::before {
+      background: var(--accent);
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .reveal[data-open="true"] > button:hover + .bit .reveal[data-open="true"] > button {
+      border-color: var(--accent);
+      color: var(--accent-fg);
+    }
+
+    .reveal[data-open="true"] > button:hover + .bit .reveal[data-open="true"] > button::before {
+      background: var(--accent);
+    }
+  }
+
+  .bit {
+    color: var(--ink);
+    filter: blur(6px);
+    opacity: 0.55;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .bit[data-animating="true"] {
+    will-change: filter, opacity;
+  }
+
+  .reveal[data-open="true"] > .bit {
+    color: inherit;
+    filter: blur(0px);
+    opacity: 1;
+    pointer-events: auto;
+    user-select: text;
+  }
+
+  .reveal[data-open="true"] > button:focus-visible + .bit,
+  .reveal[data-highlighted="true"] > .bit {
+    color: var(--accent-text);
+  }
+
+  @media (hover: hover) {
+    .reveal[data-open="true"] > button:hover + .bit {
+      color: var(--accent-text);
+    }
+  }
+
+  .bit a {
+    color: inherit;
+  }
+
+  @keyframes show {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .copy > * {
+      animation: show 0.6s ease both;
+      animation-delay: calc(0.08s * var(--delay, 0));
+      will-change: opacity;
+    }
+
+    .count {
+      animation: show 0.6s ease 0.56s both;
+    }
+
+    .reveal button {
+      transition: color 200ms ease, border-color 200ms ease;
+    }
+
+    .reveal button::before {
+      transition:
+        transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 200ms ease;
+    }
+
+    .bit {
+      transition:
+        filter 320ms ease-out,
+        opacity 320ms ease-out,
+        color 220ms ease;
+    }
+
+    .reveal[data-open="true"] > .bit {
+      transition:
+        filter 700ms cubic-bezier(0.35, 0, 0.2, 1),
+        opacity 550ms cubic-bezier(0.35, 0, 0.2, 1),
+        color 220ms ease;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal button,
+    .reveal button::before,
+    .bit,
+    .reveal[data-open="true"] > .bit {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .opening {
+      min-block-size: auto;
+    }
+
+    .menu {
+      padding-inline-end: 3.5rem;
+    }
+
+    .copy {
+      font-size: clamp(1.15rem, 4.4vw, 1.4rem);
+      padding-block: 2rem 1.5rem;
+    }
+  }
+</style>

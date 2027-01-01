@@ -1,193 +1,114 @@
 ---
-import { getCollection } from "astro:content";
-
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { fade } from "astro:transitions";
-
-const projects = (await getCollection("work")).sort(
-  (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf(),
-);
-
-/** Live product links until a write-up exists. */
-const liveOnly = new Set(["syt", "nested/find-mytt"]);
-
-const blurbs: Record<string, string> = {
-  loldle: "Discord bot · guessing game",
-  lol: "Landscape clips → vertical shorts",
-  syt: "YouTube Mix → shareable playlist",
-  "nested/find-mytt": "Search the TikToks you saved",
-};
-
-const cleanUrl = (url?: string) => {
-  if (!url) return undefined;
-  try {
-    const u = new URL(url);
-    u.searchParams.delete("authuser");
-    return u.toString();
-  } catch {
-    return url;
-  }
-};
+import Hero from "../components/Hero.astro";
+import { projects } from "../data/projects";
 ---
 
-<BaseLayout title="Things | Ming Lin" description="Ming's works">
-  <main class="things" transition:animate={fade({ duration: "0.45s" })}>
-    <header class="intro">
-      <h1>Things</h1>
-      <p>Tools, write-ups, and side projects.</p>
-    </header>
-
-    <ul>
+<BaseLayout title="Things | Ming Lin" description="Tools, write-ups, and side projects by Ming Lin">
+  <main>
+    <Hero
+      title="Things"
+      tagline="Tools, write-ups, and a Discord game."
+    />
+    <ol class="projects wrapper">
       {
-        projects.map((project) => {
-          const slug = project.slug;
-          const blurb =
-            blurbs[slug] ||
-            project.data.description?.split("\n")[0]?.trim() ||
-            "";
-          const external = liveOnly.has(slug);
-          const href = external
-            ? cleanUrl(project.data.url) || `/work/${slug}`
-            : `/work/${slug}`;
-          return (
-            <li>
-              <a
-                class="row"
-                href={href}
-                target={external ? "_blank" : undefined}
-                rel={external ? "noopener noreferrer" : undefined}
-              >
-                <span class="title">{project.data.title}</span>
-                <span class="blurb">{blurb}</span>
-                <span class="tick" aria-hidden="true" />
-              </a>
-            </li>
-          );
-        })
+        projects.map((p) => (
+          <li>
+            <a class="sketch" href={p.writeup ? `/work/${p.slug}` : p.url} aria-label={p.name}>
+              <img class:list={{ sketch: p.sketch }} src={p.image} alt="" loading="lazy" decoding="async" />
+            </a>
+            <div class="text">
+              <h2>{p.name}</h2>
+              <p class="line">{p.line}</p>
+              <p class="facts">
+                {p.stack}
+                {p.note && <> · {p.note}</>}
+              </p>
+              <p class="links">
+                {p.writeup && <a href={`/work/${p.slug}`}>Read the write-up</a>}
+                <a href={p.url}>{p.action ?? "Open the live site"}</a>
+              </p>
+            </div>
+          </li>
+        ))
       }
-    </ul>
+    </ol>
   </main>
 </BaseLayout>
 
 <style>
-  .things {
-    width: min(40rem, calc(100% - 2.5rem));
-    margin: 0 auto;
-    padding: 3.5rem 0 5.5rem;
-    color: var(--gray-200);
-  }
-
-  .intro {
-    margin-bottom: 2.25rem;
-  }
-
-  .intro h1 {
-    margin: 0 0 0.5rem;
-    font-family: var(--font-body);
-    font-size: clamp(1.75rem, 4vw, 2.2rem);
-    font-weight: 700;
-    letter-spacing: -0.035em;
-    color: var(--gray-0);
-  }
-
-  .intro p {
-    margin: 0;
-    color: var(--gray-400);
-    font-size: 1.02rem;
-    line-height: 1.5;
-  }
-
-  ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .row {
+  .projects {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.15rem 1.25rem;
-    padding: 0.7rem 0.55rem 0.7rem 0.65rem;
-    margin: 0 -0.55rem;
-    text-decoration: none;
-    color: inherit;
-    border-radius: 0.45rem;
-    transition:
-      background-color 180ms ease,
-      transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    gap: clamp(3rem, 7vw, 7rem);
+    padding-top: 1rem;
+    list-style: none;
   }
 
-  @media (min-width: 560px) {
-    .row {
-      grid-template-columns: minmax(11.5rem, 0.42fr) minmax(0, 1fr) auto;
-      align-items: baseline;
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 1.5rem clamp(1.5rem, 4vw, 5rem);
+    align-items: center;
+  }
+
+  li:nth-child(even) .sketch {
+    order: 2;
+  }
+
+  .sketch img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    background: #121316;
+  }
+
+  .sketch img.sketch {
+    mix-blend-mode: lighten;
+    background: transparent;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sketch img {
+      transition: transform 400ms var(--ease);
+    }
+    .sketch:hover img {
+      transform: rotate(-1.2deg) scale(1.015);
     }
   }
 
-  .title {
-    font-size: 1.05rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    color: var(--gray-0);
+  .text {
+    display: grid;
+    gap: 0.6rem;
   }
 
-  .blurb {
-    font-size: 0.97rem;
-    line-height: 1.4;
-    color: var(--gray-400);
-    transition: color 160ms ease;
+  h2 {
+    font-size: var(--text-xl);
+    font-weight: 450;
   }
 
-  .tick {
-    display: none;
-    width: 0.55rem;
-    height: 0.55rem;
-    border-right: 1.5px solid var(--gray-0);
-    border-bottom: 1.5px solid var(--gray-0);
-    transform: rotate(-45deg) translateX(-4px);
-    opacity: 0;
-    transition:
-      opacity 160ms ease,
-      transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  .line {
+    font-size: var(--text-md);
+    color: var(--ink-soft);
+    max-inline-size: 28ch;
   }
 
-  @media (min-width: 560px) {
-    .tick {
-      display: inline-block;
-      justify-self: end;
-      align-self: center;
+  .facts {
+    color: var(--muted);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-top: 0.5rem;
+  }
+
+  @media (max-width: 760px) {
+    li {
+      grid-template-columns: minmax(0, 1fr);
     }
-  }
-
-  .row:hover,
-  .row:focus-visible {
-    background: color-mix(in srgb, var(--gray-0) 5%, transparent);
-    transform: translateX(4px);
-    outline: none;
-  }
-
-  .row:hover .blurb,
-  .row:focus-visible .blurb {
-    color: var(--gray-200);
-  }
-
-  .row:hover .tick,
-  .row:focus-visible .tick {
-    opacity: 1;
-    transform: rotate(-45deg) translateX(0);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .row,
-    .tick {
-      transition: none !important;
-      transform: none !important;
-    }
-  }
-
-  @media (min-width: 720px) {
-    .things {
-      padding-top: 4.25rem;
+    li:nth-child(even) .sketch {
+      order: 0;
     }
   }
 </style>

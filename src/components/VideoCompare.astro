@@ -1,46 +1,66 @@
-<div
-  style="display: flex; flex-direction: column; align-items: center; margin: 2rem 0;"
->
-  <div style="display: flex; gap: 15px; justify-content: center; width: 100%;">
-    <div style="flex: 1; text-align: center;">
-      <video id="vid-input" controls style="width: 100%; max-width: 300px;">
-        <source src="/assets/bad.mp4" type="video/mp4" />
-        Your browser does not support the video tag.
-      </video>
-      <p><em>Default Center Crop</em></p>
+<figure class="compare" data-compare>
+  <div class="pair">
+    <div class="view">
+      <video src="/assets/bad.mp4" poster="/assets/web/bad.webp" muted playsinline preload="none" controls width="1080" height="1080"></video>
+      <p>Center crop</p>
     </div>
-
-    <div style="flex: 1; text-align: center;">
-      <video id="vid-output" controls style="width: 100%; max-width: 300px;">
-        <source src="/assets/good.mp4" type="video/mp4" />
-        Your browser does not support the video tag.
-      </video>
-      <p><em>League of Lenses Output</em></p>
+    <div class="view">
+      <video src="/assets/good.mp4" poster="/assets/web/good.webp" muted playsinline preload="none" controls width="1080" height="1080"></video>
+      <p>League of Lenses</p>
     </div>
   </div>
-
-  <button
-    id="play-both-btn"
-    style="margin-top: 10px; padding: 10px 20px; font-size: 16px; cursor: pointer;"
-  >
-    ▶ Play Both (Muted)
-  </button>
-</div>
+  <button type="button" class="ts-button play">Play both</button>
+</figure>
 
 <script>
-  // In Astro components, this script runs on the client browser automatically
-  const btn = document.getElementById("play-both-btn");
-  const v1 = document.getElementById("vid-input") as HTMLVideoElement;
-  const v2 = document.getElementById("vid-output") as HTMLVideoElement;
-
-  btn?.addEventListener("click", () => {
-    if (v1 && v2) {
-      v1.muted = true;
-      v2.muted = true;
-      v1.currentTime = 0;
-      v2.currentTime = 0;
-      v1.play();
-      v2.play();
-    }
-  });
+  for (const root of document.querySelectorAll<HTMLElement>("[data-compare]")) {
+    const videos = [...root.querySelectorAll("video")];
+    root.querySelector(".play")?.addEventListener("click", () => {
+      for (const v of videos) {
+        v.muted = true;
+        v.currentTime = 0;
+        v.play();
+      }
+    });
+  }
 </script>
+
+<style>
+  .compare {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+    margin: 0;
+  }
+
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.5rem, 1.5vw, 1.25rem);
+    width: 100%;
+  }
+
+  video {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    background: var(--shadow);
+    border-radius: 0.25rem;
+  }
+
+  .view p {
+    margin-top: 0.6rem;
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+
+  .view + .view p {
+    color: var(--ink);
+    font-weight: 550;
+  }
+
+  .play {
+    font-size: var(--text-base);
+    min-height: 3em;
+  }
+</style>

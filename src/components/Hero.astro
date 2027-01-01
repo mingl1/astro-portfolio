@@ -1,54 +1,37 @@
 ---
 interface Props {
-	title: string;
-	tagline?: string;
-	align?: 'start' | 'center';
+  title: string;
+  tagline?: string;
 }
 
-const { align = 'center', tagline, title } = Astro.props;
+const { tagline, title } = Astro.props;
 ---
 
-<div class:list={['hero stack gap-4', align]}>
-	<div class="stack gap-2">
-		<h1 class="title">{title}</h1>
-		{tagline && <p class="tagline">{tagline}</p>}
-	</div>
-	<slot />
-</div>
+<header class="hero wrapper">
+  <h1>{title}</h1>
+  {tagline && <p class="tagline">{tagline}</p>}
+  <slot />
+</header>
 
 <style>
-	.hero {
-		font-size: var(--text-lg);
-		text-align: center;
-	}
+  .hero {
+    display: grid;
+    gap: 1.25rem;
+    padding-block: clamp(3rem, 8vw, 8rem) clamp(2.5rem, 5vw, 5rem);
+  }
 
-	.title,
-	.tagline {
-		max-width: 37ch;
-		margin-inline: auto;
-	}
+  h1 {
+    font-size: var(--text-2xl);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 0.95;
+    max-inline-size: 14ch;
+  }
 
-	.title {
-		font-size: var(--text-3xl);
-		color: var(--gray-0);
-	}
-
-	@media (min-width: 50em) {
-		.hero {
-			font-size: var(--text-xl);
-		}
-
-		.start {
-			text-align: start;
-		}
-
-		.start .title,
-		.start .tagline {
-			margin-inline: unset;
-		}
-
-		.title {
-			font-size: var(--text-5xl);
-		}
-	}
+  .tagline {
+    max-inline-size: 38ch;
+    font-size: var(--text-md);
+    line-height: 1.4;
+    color: var(--ink-soft);
+  }
 </style>
