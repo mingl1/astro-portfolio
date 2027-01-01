@@ -6,84 +6,79 @@ const total = 15;
   <nav class="menu" data-ts-menu aria-label="Main">
     <slot />
   </nav>
-  <p class="count" aria-live="polite">
+  <p class="count" data-counter aria-live="polite">
     <span data-count>0</span>/{total}
   </p>
   <div class="copy">
-    <h1>
+    <h1 style="--delay: 0">
       Hi, I'm
       <span class="reveal" data-reveal-wrap data-open="false">
-        <button type="button" data-reveal aria-expanded="false"><span class="label">Ming</span></button>
-        <span class="bit"> Lin. I still make tools and games for myself and friends.</span>
+        <button type="button" data-reveal aria-expanded="false"><span class="label">Ming</span></button><span class="bit"> Lin. I still make tools and games for myself and friends.</span>
       </span>
     </h1>
-    <p>
+    <p style="--delay: 1">
       I currently work at
       <span class="reveal" data-reveal-wrap data-open="false">
-        <button type="button" data-reveal aria-expanded="false"><span class="label">Epic</span></button>
-        <span class="bit">, in Verona. The work is healthcare reporting, so managers can track staff productivity and contract performance. I graduated from
+        <button type="button" data-reveal aria-expanded="false"><span class="label">Epic</span></button><span class="bit">, in Verona. The work is healthcare reporting, so managers can track staff productivity and contract performance. I graduated from
           <span class="reveal" data-reveal-wrap data-open="false">
-            <button type="button" data-reveal aria-expanded="false"><span class="label">Stony Brook</span></button>
-            <span class="bit"> with a B.S. in Computer Science and Applied Mathematics, Magna Cum Laude, in May 2026</span></span>.
+            <button type="button" data-reveal aria-expanded="false"><span class="label">Stony Brook</span></button><span class="bit"> with a B.S. in Computer Science and Applied Mathematics, Magna Cum Laude, in May 2026.</span>
+          </span>
         </span>
       </span>
     </p>
-    <p>
+    <p style="--delay: 2">
       Since May 2025, I have also been in the
       <span class="reveal" data-reveal-wrap data-open="false">
-        <button type="button" data-reveal aria-expanded="false"><span class="label">Lab</span></button>
-        <span class="bit"> at Stony Brook, building tools for microarray processing and spatial proteomics. The rebuilt pipeline finishes a batch in under an hour, down from 20+ hours</span></span>.
+        <button type="button" data-reveal aria-expanded="false"><span class="label">Lab</span></button><span class="bit"> at Stony Brook, building tools for microarray processing and spatial proteomics. The rebuilt pipeline finishes a batch in under an hour, down from 20+ hours.</span>
+      </span>
     </p>
-    <p>
+    <p style="--delay: 3">
       I also build
       <span class="reveal" data-reveal-wrap data-open="false">
-        <button type="button" data-reveal aria-expanded="false"><span class="label">Tools</span></button>
-        <span class="bit">.
+        <button type="button" data-reveal aria-expanded="false"><span class="label">Tools</span></button><span class="bit">.
           <span class="reveal" data-reveal-wrap data-open="false">
-            <button type="button" data-reveal aria-expanded="false"><span class="label">FindMytt</span></button>
-            <span class="bit"> searches the TikToks you saved and forgot</span></span>.
+            <button type="button" data-reveal aria-expanded="false"><span class="label">FindMytt</span></button><span class="bit"> searches the TikToks you saved and forgot.</span>
+          </span>
           <span class="reveal" data-reveal-wrap data-open="false">
-            <button type="button" data-reveal aria-expanded="false"><span class="label">YouTube Mix</span></button>
-            <span class="bit"> turns a Mix into a shareable playlist, and 2,000+ people use it</span></span>.
+            <button type="button" data-reveal aria-expanded="false"><span class="label">YouTube Mix</span></button><span class="bit"> turns a Mix into a shareable playlist, and 2,000+ people use it.</span>
+          </span>
           <span class="reveal" data-reveal-wrap data-open="false">
-            <button type="button" data-reveal aria-expanded="false"><span class="label">League of Lenses</span></button>
-            <span class="bit"> pans a vertical crop toward the fight</span></span>. I also send pull requests to
+            <button type="button" data-reveal aria-expanded="false"><span class="label">League of Lenses</span></button><span class="bit"> pans a vertical crop toward the fight.</span>
+          </span>
+          I also send pull requests to
           <span class="reveal" data-reveal-wrap data-open="false">
-            <button type="button" data-reveal aria-expanded="false"><span class="label">etcd</span></button>
-            <span class="bit">, the store behind Kubernetes</span>
-          </span>,
+            <button type="button" data-reveal aria-expanded="false"><span class="label">etcd</span></button><span class="bit">, the store behind Kubernetes,</span>
+          </span>
           <span class="reveal" data-reveal-wrap data-open="false">
-            <button type="button" data-reveal aria-expanded="false"><span class="label">pear-desktop</span></button>
-            <span class="bit">, a YouTube Music desktop app</span>
-          </span>, and
+            <button type="button" data-reveal aria-expanded="false"><span class="label">pear-desktop</span></button><span class="bit">, a YouTube Music desktop app,</span>
+          </span>
+          and
           <span class="reveal" data-reveal-wrap data-open="false">
-            <button type="button" data-reveal aria-expanded="false"><span class="label">Chiral</span></button>
-            <span class="bit">, a capstone with 70+ students</span></span>.
+            <button type="button" data-reveal aria-expanded="false"><span class="label">Chiral</span></button><span class="bit">, a capstone with 70+ students.</span>
+          </span>
         </span>
       </span>
     </p>
-    <p>
+    <p style="--delay: 4">
       I also make
       <span class="reveal" data-reveal-wrap data-open="false">
-        <button type="button" data-reveal aria-expanded="false"><span class="label">Games</span></button>
-        <span class="bit">.
+        <button type="button" data-reveal aria-expanded="false"><span class="label">Games</span></button><span class="bit">.
           <span class="reveal" data-reveal-wrap data-open="false">
-            <button type="button" data-reveal aria-expanded="false"><span class="label">loldle-bot</span></button>
-            <span class="bit"> is the Discord bot behind Loldle, a daily League champion game on 80+ servers with 1.6k+ players</span></span>.
+            <button type="button" data-reveal aria-expanded="false"><span class="label">loldle-bot</span></button><span class="bit"> is the Discord bot behind Loldle, a daily League champion game on 80+ servers with 1.6k+ players.</span>
+          </span>
         </span>
       </span>
     </p>
-    <p>
+    <p style="--delay: 5">
       I also play
       <span class="reveal" data-reveal-wrap data-open="false">
-        <button type="button" data-reveal aria-expanded="false"><span class="label">League</span></button>
-        <span class="bit"> of Legends, where I peaked 800 LP in Solo/Duo. I also hit Challenger in TFT</span></span>.
+        <button type="button" data-reveal aria-expanded="false"><span class="label">League</span></button><span class="bit"> of Legends, where I peaked 800 LP in Solo/Duo. I also hit Challenger in TFT.</span>
+      </span>
     </p>
-    <p>
+    <p style="--delay: 6">
       You can find me on
       <span class="reveal" data-reveal-wrap data-open="false">
-        <button type="button" data-reveal aria-expanded="false"><span class="label">GitHub</span></button>
-        <span class="bit">, as <a href="https://github.com/mingl1">mingl1</a>. I'm also on <a href="https://linkedin.com/in/mingl1">LinkedIn</a>, and you can email me at <a href="mailto:minglin.me@gmail.com">minglin.me@gmail.com</a>.</span>
+        <button type="button" data-reveal aria-expanded="false"><span class="label">GitHub</span></button><span class="bit">, as <a href="https://github.com/mingl1">mingl1</a>. I'm also on <a href="https://linkedin.com/in/mingl1">LinkedIn</a>, and you can email me at <a href="mailto:minglin.me@gmail.com">minglin.me@gmail.com</a>.</span>
       </span>
     </p>
   </div>
@@ -93,7 +88,10 @@ const total = 15;
   <style>
     .opening .bit,
     .opening .bit a {
+      filter: none !important;
       opacity: 1 !important;
+      pointer-events: auto !important;
+      user-select: text !important;
       color: var(--ink) !important;
     }
     .opening .count {
@@ -107,6 +105,7 @@ const total = 15;
   if (home) {
     const wraps = [...home.querySelectorAll("[data-reveal-wrap]")];
     const count = home.querySelector("[data-count]");
+    const counter = home.querySelector("[data-counter]");
 
     const sync = () => {
       let open = 0;
@@ -137,6 +136,22 @@ const total = 15;
       }
       sync();
     });
+
+    const setHighlight = (active: boolean) => {
+      for (const wrap of wraps) {
+        const isOpen = wrap.getAttribute("data-open") === "true";
+        if (active && isOpen) {
+          wrap.setAttribute("data-highlighted", "true");
+        } else {
+          wrap.removeAttribute("data-highlighted");
+        }
+      }
+    };
+
+    if (counter instanceof HTMLElement) {
+      counter.addEventListener("pointerenter", () => setHighlight(true));
+      counter.addEventListener("pointerleave", () => setHighlight(false));
+    }
 
     const setFillOrigin = (button: HTMLElement, event: PointerEvent) => {
       const rect = button.getBoundingClientRect();
@@ -197,7 +212,10 @@ const total = 15;
     right: var(--side);
     color: var(--muted);
     font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
     letter-spacing: 0.02em;
+    cursor: default;
+    user-select: none;
   }
 
   .copy {
@@ -208,7 +226,7 @@ const total = 15;
     text-align: center;
     font-size: clamp(1.15rem, 0.92rem + 0.7vw, 1.52rem);
     font-weight: 420;
-    line-height: 1.32;
+    line-height: 1.42;
     letter-spacing: -0.02em;
   }
 
@@ -233,17 +251,24 @@ const total = 15;
     isolation: isolate;
     overflow: hidden;
     margin: 0;
-    padding: 0.02em 0.42em 0.06em;
-    border: 1px solid color-mix(in srgb, var(--ink) 72%, transparent);
-    border-radius: 999px;
+    padding: 0.14em 0.46em 0.12em;
+    border: 1px solid color-mix(in srgb, var(--ink) 76%, transparent);
+    border-radius: 9999px;
     background: transparent;
     color: var(--ink);
-    font: inherit;
+    font-family: inherit;
+    font-weight: inherit;
+    font-size: 0.8em;
     letter-spacing: 0.03em;
-    line-height: 1.15;
+    line-height: 1.05;
     text-transform: uppercase;
+    cursor: help;
+    vertical-align: 0.06em;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .reveal[data-open="true"] > button {
     cursor: pointer;
-    vertical-align: baseline;
   }
 
   .reveal button::before {
@@ -267,49 +292,123 @@ const total = 15;
     mix-blend-mode: difference;
   }
 
-  .reveal button:hover,
   .reveal button:focus-visible,
   .reveal[data-open="true"] > button {
     border-color: var(--ink);
   }
 
-  .reveal button:hover::before,
   .reveal button:focus-visible::before,
   .reveal[data-open="true"] > button::before {
     transform: translate(-50%, -50%) scale(1);
   }
 
+  .reveal[data-open="true"] > button:focus-visible,
+  .reveal[data-highlighted="true"] > button {
+    box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px color-mix(in srgb, var(--ink) 60%, transparent);
+  }
+
+  .reveal[data-open="true"] > button:focus-visible + .bit,
+  .reveal[data-highlighted="true"] > .bit {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--ink) 38%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  @media (hover: hover) {
+    .reveal button:hover {
+      border-color: var(--ink);
+    }
+
+    .reveal button:hover::before {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .reveal[data-open="true"] > button:hover {
+      box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px color-mix(in srgb, var(--ink) 60%, transparent);
+    }
+
+    .reveal[data-open="true"] > button:hover + .bit {
+      text-decoration: underline;
+      text-decoration-color: color-mix(in srgb, var(--ink) 38%, transparent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+    }
+  }
+
   .bit {
-    opacity: 0;
+    color: var(--ink);
+    filter: blur(6px);
+    opacity: 0.72;
+    pointer-events: none;
     user-select: none;
   }
 
   .reveal[data-open="true"] > .bit {
+    filter: blur(0);
     opacity: 1;
+    pointer-events: auto;
     user-select: text;
-  }
-
-  .reveal[data-open="false"] .bit {
-    opacity: 0;
   }
 
   .bit a {
     color: inherit;
   }
 
+  @keyframes show {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes reveal {
+    0% {
+      filter: blur(0.14em);
+    }
+    100% {
+      filter: blur(0);
+    }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
+    .copy > * {
+      animation: show 0.6s ease both;
+      animation-delay: calc(0.08s * var(--delay, 0));
+      will-change: opacity;
+    }
+
+    .count {
+      animation: show 0.6s ease 0.56s both;
+    }
+
+    .reveal button {
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+
     .reveal button::before {
-      transition: transform 1800ms cubic-bezier(0.45, 0.02, 0.2, 1);
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .bit {
-      transition: opacity 1800ms cubic-bezier(0.16, 0.04, 0.12, 1);
+      transition: opacity 320ms ease-out;
+    }
+
+    .reveal[data-open="true"] > .bit {
+      animation: reveal 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .reveal button::before {
+    .reveal button::before,
+    .bit {
       transition: none;
+    }
+
+    .reveal[data-open="true"] > .bit {
+      animation: none;
     }
   }
 
