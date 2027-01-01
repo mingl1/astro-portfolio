@@ -120,6 +120,19 @@ const total = 15;
       if (count) count.textContent = String(open);
     };
 
+    const clearAnimatingTimers = new WeakMap<HTMLElement, number>();
+    const markAnimating = (bit: Element | null, durationMs: number) => {
+      if (!(bit instanceof HTMLElement)) return;
+      const existing = clearAnimatingTimers.get(bit);
+      if (existing) window.clearTimeout(existing);
+      bit.setAttribute("data-animating", "true");
+      const timer = window.setTimeout(() => {
+        bit.removeAttribute("data-animating");
+        clearAnimatingTimers.delete(bit);
+      }, durationMs + 60);
+      clearAnimatingTimers.set(bit, timer);
+    };
+
     home.addEventListener("click", (event) => {
       const target = event.target;
       if (!(target instanceof Element)) return;
@@ -128,9 +141,14 @@ const total = 15;
       const wrap = button.closest("[data-reveal-wrap]");
       if (!wrap) return;
       const next = wrap.getAttribute("data-open") !== "true";
+      const bit = wrap.querySelector(":scope > .bit");
+      markAnimating(bit, next ? 700 : 320);
       wrap.setAttribute("data-open", String(next));
       if (!next) {
         for (const child of wrap.querySelectorAll("[data-reveal-wrap]")) {
+          if (child.getAttribute("data-open") === "true") {
+            markAnimating(child.querySelector(":scope > .bit"), 320);
+          }
           child.setAttribute("data-open", "false");
         }
       }
@@ -339,13 +357,17 @@ const total = 15;
   .bit {
     color: var(--ink);
     filter: blur(6px);
-    opacity: 0.72;
+    opacity: 0.55;
     pointer-events: none;
     user-select: none;
   }
 
+  .bit[data-animating="true"] {
+    will-change: filter, opacity;
+  }
+
   .reveal[data-open="true"] > .bit {
-    filter: blur(0);
+    filter: blur(0px);
     opacity: 1;
     pointer-events: auto;
     user-select: text;
@@ -361,15 +383,6 @@ const total = 15;
     }
     100% {
       opacity: 1;
-    }
-  }
-
-  @keyframes reveal {
-    0% {
-      filter: blur(0.14em);
-    }
-    100% {
-      filter: blur(0);
     }
   }
 
@@ -393,22 +406,23 @@ const total = 15;
     }
 
     .bit {
-      transition: opacity 320ms ease-out;
+      transition:
+        filter 320ms ease-out,
+        opacity 320ms ease-out;
     }
 
     .reveal[data-open="true"] > .bit {
-      animation: reveal 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition:
+        filter 700ms cubic-bezier(0.35, 0, 0.2, 1),
+        opacity 550ms cubic-bezier(0.35, 0, 0.2, 1);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .reveal button::before,
-    .bit {
-      transition: none;
-    }
-
+    .bit,
     .reveal[data-open="true"] > .bit {
-      animation: none;
+      transition: none;
     }
   }
 
